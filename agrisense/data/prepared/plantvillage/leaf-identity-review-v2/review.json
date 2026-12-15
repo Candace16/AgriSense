@@ -1,0 +1,87 @@
+{
+  "classes": {
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "confirmed_v1_repeat_components_without_leaf_id": 0,
+      "exact_duplicate_exclusions_in_v1": 0,
+      "images": 513,
+      "images_with_no_confirmed_leaf_id_after_review": 513,
+      "new_metadata_leaf_ids": 0,
+      "repeated_capture_name_candidates": 57
+    },
+    "Corn_(maize)___Common_rust_": {
+      "confirmed_v1_repeat_components_without_leaf_id": 0,
+      "exact_duplicate_exclusions_in_v1": 0,
+      "images": 1192,
+      "images_with_no_confirmed_leaf_id_after_review": 1192,
+      "new_metadata_leaf_ids": 0,
+      "repeated_capture_name_candidates": 0
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "confirmed_v1_repeat_components_without_leaf_id": 1,
+      "exact_duplicate_exclusions_in_v1": 0,
+      "images": 985,
+      "images_with_no_confirmed_leaf_id_after_review": 985,
+      "new_metadata_leaf_ids": 0,
+      "repeated_capture_name_candidates": 57
+    },
+    "Corn_(maize)___healthy": {
+      "confirmed_v1_repeat_components_without_leaf_id": 3,
+      "exact_duplicate_exclusions_in_v1": 0,
+      "images": 1162,
+      "images_with_no_confirmed_leaf_id_after_review": 1162,
+      "new_metadata_leaf_ids": 0,
+      "repeated_capture_name_candidates": 458
+    },
+    "Grape___healthy": {
+      "confirmed_v1_repeat_components_without_leaf_id": 0,
+      "exact_duplicate_exclusions_in_v1": 0,
+      "images": 423,
+      "images_with_no_confirmed_leaf_id_after_review": 423,
+      "new_metadata_leaf_ids": 0,
+      "repeated_capture_name_candidates": 0
+    },
+    "Squash___Powdery_mildew": {
+      "confirmed_v1_repeat_components_without_leaf_id": 0,
+      "exact_duplicate_exclusions_in_v1": 0,
+      "images": 1835,
+      "images_with_no_confirmed_leaf_id_after_review": 1835,
+      "new_metadata_leaf_ids": 0,
+      "repeated_capture_name_candidates": 13
+    },
+    "Tomato___Target_Spot": {
+      "confirmed_v1_repeat_components_without_leaf_id": 0,
+      "exact_duplicate_exclusions_in_v1": 0,
+      "images": 1404,
+      "images_with_no_confirmed_leaf_id_after_review": 0,
+      "new_metadata_leaf_ids": 351,
+      "repeated_capture_name_candidates": 0
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "confirmed_v1_repeat_components_without_leaf_id": 0,
+      "exact_duplicate_exclusions_in_v1": 0,
+      "images": 373,
+      "images_with_no_confirmed_leaf_id_after_review": 373,
+      "new_metadata_leaf_ids": 0,
+      "repeated_capture_name_candidates": 0
+    }
+  },
+  "filtered_csv_sha256": "cb51d8fe5be0b7ea9f8c3232615d6d47f8d40f0088efb8bba83467f63a9cbdc2",
+  "limitations": [
+    "Leaf identities are metadata-backed rather than independently sampled specimens.",
+    "The workbook uses cached formula cells for many leaf identifiers.",
+    "A repeated filename may identify a copy family without establishing independent leaves."
+  ],
+  "method": "reviewed_class_scoped_capture_prefix_alias",
+  "original_leaf_map_sha256": "3b4b253683c6911744959a3870a92509b1faa1ee34e9f8585e21d0fe6337a25b",
+  "original_workbook_sha256": "79658fb2b732fae23aa2ab266cff4a761f605fb32489f6962025c7dc2e2acaf5",
+  "target_group_sizes": {
+    "4": 351
+  },
+  "target_workbook_formula_cells": 1400,
+  "v1_sha256": {
+    "audit.json": "2ed099e2f89b4c1bfdf4d98b9d89942119fb41cc8bbbf9c7944e2b258ada599d",
+    "class_labels.json": "55d5952bdf013a9a40a78f1467a5874e293dbfeddb437b4b8423a0ec3bab782d",
+    "manifest.jsonl": "1beeebda47c1d3463acb1e9c97cba6882d91b48c6c77bde44510c19263d8cdd5",
+    "review_matches.jsonl": "024b61878d67e20a2e2ff8e3a164f12528a3d208e098ea14466e7f5f47bc4cdb"
+  }
+}

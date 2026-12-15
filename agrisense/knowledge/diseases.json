@@ -1,0 +1,205 @@
+{
+  "Tomato___Early_blight": {
+    "crop": "Tomato",
+    "crop_hi": "टमाटर",
+    "disease": "Early Blight (Alternaria solani)",
+    "disease_hi": "अगेती झुलसा (अल्टरनेरिया सोलानी)",
+    "severity": "Moderate",
+    "symptoms_en": "Concentric rings (target board pattern) on lower leaves, yellow halo around spots, premature leaf drop.",
+    "symptoms_hi": "निचली पत्तियों पर गोल छल्लेनुमा भूरे धब्बे, धब्बों के चारों ओर पीलापन और पत्तियों का समय से पहले गिरना।",
+    "organic_treatment": {
+      "name_en": "Neem Oil Spray + Trichoderma viride",
+      "name_hi": "नीम का तेल + ट्राइकोडर्मा विरिडी का छिड़काव",
+      "dosage": "5 ml Neem oil (1500 ppm) + 5g Trichoderma per liter of water",
+      "dosage_hi": "5 मिली नीम तेल (1500 ppm) + 5 ग्राम ट्राइकोडर्मा प्रति लीटर पानी",
+      "timing": "Spray early morning or late evening every 7-10 days",
+      "timing_hi": "सुबह जल्दी या शाम के समय 7-10 दिनों के अंतराल पर छिड़कें",
+      "precautions": "Ensure coverage on underside of leaves; avoid spraying during rain.",
+      "precautions_hi": "पत्तियों की निचली सतह पर भी छिड़काव सुनिश्चित करें; बारिश के दौरान न छिड़कें।"
+    },
+    "chemical_treatment": {
+      "name_en": "Mancozeb 75% WP or Chlorothalonil 75% WP",
+      "name_hi": "मैंकोजेब 75% डब्ल्यूपी या क्लोरोथैलोनिल 75% डब्ल्यूपी",
+      "dosage": "2.5 g per liter of water",
+      "dosage_hi": "2.5 ग्राम प्रति लीटर पानी",
+      "timing": "At first appearance of concentric spots, repeat after 12 days",
+      "timing_hi": "लक्षण दिखते ही छिड़काव करें, 12 दिन बाद दोहराएं",
+      "precautions": "Wear mask and gloves; follow 7-day waiting period before harvest.",
+      "precautions_hi": "मास्क और दस्ताने पहनें; फल तुड़ाई से 7 दिन पहले छिड़काव बंद करें।"
+    }
+  },
+  "Tomato___Late_blight": {
+    "crop": "Tomato",
+    "crop_hi": "टमाटर",
+    "disease": "Late Blight (Phytophthora infestans)",
+    "disease_hi": "पछेती झुलसा (फाइटोफ्थोरा इन्फेस्टन्स)",
+    "severity": "High",
+    "symptoms_en": "Water-soaked dark lesions on leaves and stems, white fuzzy fungal growth underneath in humid hill weather.",
+    "symptoms_hi": "पत्तियों और तनों पर गीले काले-भूरे धब्बे, नम मौसम में पत्ती के नीचे सफेद फफूंद।",
+    "organic_treatment": {
+      "name_en": "Bordeaux Mixture (1%) or Copper Hydroxide",
+      "name_hi": "बोर्डो मिश्रण (1%) या कॉपर हाइड्रोक्साइड",
+      "dosage": "10g copper sulfate + 10g slaked lime per 1 liter water",
+      "dosage_hi": "10 ग्राम नीला थोथा + 10 ग्राम बुझा चूना प्रति लीटर पानी",
+      "timing": "Preventative spray during cloudy/foggy cool hill weather",
+      "timing_hi": "पहाड़ों में बादल और कोहरे के दौरान रोग आने से पहले छिड़कें",
+      "precautions": "Do not prepare in metal utensils; use fresh mixture.",
+      "precautions_hi": "लोहे या धातु के बर्तन में न बनाएं; तुरंत तैयार कर उपयोग करें।"
+    },
+    "chemical_treatment": {
+      "name_en": "Metalaxyl 8% + Mancozeb 64% WP (Ridomil MZ)",
+      "name_hi": "मेटालेक्सिल 8% + मैंकोजेब 64% डब्ल्यूपी (रिडोमिल)",
+      "dosage": "2 g per liter of water",
+      "dosage_hi": "2 ग्राम प्रति लीटर पानी",
+      "timing": "Immediately upon detection, repeat after 10-14 days",
+      "timing_hi": "संक्रमण दिखते ही तुरंत छिड़काव करें, 10-14 दिन बाद दोबारा करें",
+      "precautions": "Alternate with non-systemic fungicides to prevent resistance.",
+      "precautions_hi": "प्रतिरोधक क्षमता से बचने के लिए इसे अन्य कवकनाशी के साथ बदलकर छिड़कें।"
+    }
+  },
+  "Potato___Early_blight": {
+    "crop": "Potato",
+    "crop_hi": "आलू",
+    "disease": "Early Blight (Alternaria solani)",
+    "disease_hi": "आलू का अगेती झुलसा",
+    "severity": "Moderate",
+    "symptoms_en": "Dark brown dry spots with concentric rings starting on older leaves.",
+    "symptoms_hi": "पुरानी पत्तियों पर गाढ़े भूरे सूखे छल्लेदार धब्बे।",
+    "organic_treatment": {
+      "name_en": "Cow Urine Ferment + Neem Extract",
+      "name_hi": "गौमूत्र और नीम पत्ती का काढ़ा",
+      "dosage": "100 ml fermented desi cow urine in 1 liter water",
+      "dosage_hi": "100 मिली देसी गौमूत्र प्रति लीटर पानी",
+      "timing": "Weekly spray during vegetative stage",
+      "timing_hi": "पौधे के विकास के समय साप्ताहिक छिड़काव",
+      "precautions": "Filter well through cloth before filling sprayer.",
+      "precautions_hi": "स्प्रेयर में भरने से पहले कपड़े से अच्छी तरह छान लें।"
+    },
+    "chemical_treatment": {
+      "name_en": "Propineb 70% WP (Antracol)",
+      "name_hi": "प्रोपिनेब 70% डब्ल्यूपी (एंट्राकोल)",
+      "dosage": "3 g per liter of water",
+      "dosage_hi": "3 ग्राम प्रति लीटर पानी",
+      "timing": "Early morning before leaf moisture evaporates",
+      "timing_hi": "सुबह ओस सूखने के तुरंत बाद",
+      "precautions": "Do not mix with alkaline solutions.",
+      "precautions_hi": "क्षारीय घोल के साथ न मिलाएं।"
+    }
+  },
+  "Potato___Late_blight": {
+    "crop": "Potato",
+    "crop_hi": "आलू",
+    "disease": "Late Blight (Phytophthora infestans)",
+    "disease_hi": "आलू का पछेती झुलसा",
+    "severity": "Critical",
+    "symptoms_en": "Rapid rotting of leaves, black water-soaked patches, foul odor in field.",
+    "symptoms_hi": "पत्तियों का तेजी से गलना, काले गीले धब्बे, खेत में दुर्गंध।",
+    "organic_treatment": {
+      "name_en": "Copper Oxychloride 50% WP (Certified organic input)",
+      "name_hi": "कॉपर ऑक्सीक्लोराइड 50% डब्ल्यूपी",
+      "dosage": "3 g per liter of water",
+      "dosage_hi": "3 ग्राम प्रति लीटर पानी",
+      "timing": "Apply when relative humidity exceeds 85% and temp is 15-20°C",
+      "timing_hi": "जब आर्द्रता 85% से अधिक और तापमान 15-20°C हो",
+      "precautions": "Avoid application in hot afternoon sun.",
+      "precautions_hi": "तेज धूप और दोपहर में छिड़काव न करें।"
+    },
+    "chemical_treatment": {
+      "name_en": "Cymoxanil 8% + Mancozeb 64% WP",
+      "name_hi": "साइमोक्सानिल 8% + मैंकोजेब 64% डब्ल्यूपी",
+      "dosage": "2.5 g per liter of water",
+      "dosage_hi": "2.5 ग्राम प्रति लीटर पानी",
+      "timing": "Spray within 24 hours of first blight alert",
+      "timing_hi": "पहली चेतावनी के 24 घंटे के भीतर छिड़कें",
+      "precautions": "Strictly observe 14-day pre-harvest interval.",
+      "precautions_hi": "फसल खोदने से 14 दिन पहले छिड़काव पूरी तरह बंद रखें।"
+    }
+  },
+  "Apple___Apple_scab": {
+    "crop": "Apple",
+    "crop_hi": "सेब",
+    "disease": "Apple Scab (Venturia inaequalis)",
+    "disease_hi": "सेब का स्कैब (पपड़ी रोग)",
+    "severity": "High",
+    "symptoms_en": "Olive-green to black velvety spots on leaves and corky cracks on apple fruit in Uttarakhand orchards.",
+    "symptoms_hi": "पत्तियों पर जैतून जैसे काले मखमली धब्बे और फलों पर खुरदरी पपड़ीदार दरारें।",
+    "organic_treatment": {
+      "name_en": "Sulfur 80% WDG (Bio-compatible)",
+      "name_hi": "सल्फर 80% डब्ल्यूडीजी",
+      "dosage": "2 g per liter of water",
+      "dosage_hi": "2 ग्राम प्रति लीटर पानी",
+      "timing": "Bud burst to petal fall stage",
+      "timing_hi": "कलियों के फूटने से लेकर पंखुड़ियों के गिरने तक",
+      "precautions": "Do not apply when temperature exceeds 28°C.",
+      "precautions_hi": "28 डिग्री सेल्सियस से अधिक तापमान होने पर न छिड़कें।"
+    },
+    "chemical_treatment": {
+      "name_en": "Difenoconazole 25% EC or Captan 50% WP",
+      "name_hi": "डिफेनोकोनाज़ोल 25% ईसी या कैप्टन 50% डब्ल्यूपी",
+      "dosage": "0.5 ml (Difenoconazole) or 2.5 g (Captan) per liter",
+      "dosage_hi": "0.5 मिली (डिफेनोकोनाज़ोल) या 2.5 ग्राम (कैप्टन) प्रति लीटर",
+      "timing": "Post-infection within 48 hours of rain",
+      "timing_hi": "बारिश के 48 घंटे के भीतर तुरंत",
+      "precautions": "Rotate chemical families to avoid fungal resistance.",
+      "precautions_hi": "कवक प्रतिरोध से बचने के लिए अलग-अलग रसायनों का चक्र अपनाएं।"
+    }
+  },
+  "Corn_(maize)___Common_rust_": {
+    "crop": "Corn (Maize)",
+    "crop_hi": "मक्का",
+    "disease": "Common Rust (Puccinia sorghi)",
+    "disease_hi": "मक्का का सामान्य रतुआ (गेरुआ)",
+    "severity": "Moderate",
+    "symptoms_en": "Golden-brown to cinnamon powdery pustules on upper and lower leaf surfaces.",
+    "symptoms_hi": "पत्तियों की दोनों सतहों पर भूरे-लाल रंग के उभरे हुए चूर्ण जैसे फफोले।",
+    "organic_treatment": {
+      "name_en": "Garlic + Chili Extract spray with wood ash dusting",
+      "name_hi": "लहसुन-मिर्च अर्क और लकड़ी की राख का भुरकाव",
+      "dosage": "50 ml herbal extract per liter water",
+      "dosage_hi": "50 मिली अर्क प्रति लीटर पानी",
+      "timing": "Early morning dusting on dew-covered leaves",
+      "timing_hi": "सुबह ओस वाली पत्तियों पर छिड़काव",
+      "precautions": "Protect eyes during wood ash application.",
+      "precautions_hi": "राख डालते समय आंखों को ढक कर रखें।"
+    },
+    "chemical_treatment": {
+      "name_en": "Azoxystrobin 18.2% + Difenoconazole 11.4% SC",
+      "name_hi": "एज़ोक्सीस्ट्रोबिन 18.2% + डिफेनोकोनाज़ोल 11.4% एससी",
+      "dosage": "1 ml per liter of water",
+      "dosage_hi": "1 मिली प्रति लीटर पानी",
+      "timing": "When pustules appear on 5% of canopy leaves",
+      "timing_hi": "जब 5% पत्तियों पर फफोले दिखने लगें",
+      "precautions": "Avoid runoff into nearby streams or water bodies in terraced slopes.",
+      "precautions_hi": "पहाड़ी ढलानों के जलस्रोतों में बहने से बचाएं।"
+    }
+  },
+  "Tomato___healthy": {
+    "crop": "Tomato",
+    "crop_hi": "टमाटर",
+    "disease": "Healthy Plant (No Disease Detected)",
+    "disease_hi": "स्वस्थ पौधा (कोई रोग नहीं मिला)",
+    "severity": "None",
+    "symptoms_en": "Vibrant green foliage, sturdy stem, no spots, lesions or chlorosis.",
+    "symptoms_hi": "चमकीली हरी पत्तियां, मजबूत तना, कोई धब्बा या पीलापन नहीं।",
+    "organic_treatment": {
+      "name_en": "Nutritional Maintenance: Jeevamrit / Panchagavya",
+      "name_hi": "पोषण प्रबंधन: जीवामृत / पंचगव्य",
+      "dosage": "50 ml Jeevamrit per liter of water as foliar spray",
+      "dosage_hi": "50 मिली जीवामृत प्रति लीटर पानी",
+      "timing": "Once every 15 days to bolster plant immunity",
+      "timing_hi": "रोग प्रतिरोधक क्षमता बढ़ाने हेतु हर 15 दिन में एक बार",
+      "precautions": "Keep soil moist and weed-free.",
+      "precautions_hi": "मिट्टी में नमी बनाए रखें और खरपतवार निकालते रहें।"
+    },
+    "chemical_treatment": {
+      "name_en": "None needed - Maintain standard NPK balance",
+      "name_hi": "किसी रासायनिक दवा की आवश्यकता नहीं है - संतुलित खाद दें",
+      "dosage": "Standard soil test recommended doses",
+      "dosage_hi": "मिट्टी परीक्षण के अनुसार संतुलित खुराक",
+      "timing": "Vegetative and flowering stages",
+      "timing_hi": "विकास और फूल आने की अवस्था",
+      "precautions": "Avoid excessive nitrogen which invites succulent fungal growth.",
+      "precautions_hi": "अत्यधिक यूरिया/नाइट्रोजन न दें, इससे फफूंद का खतरा बढ़ता है।"
+    }
+  }
+}

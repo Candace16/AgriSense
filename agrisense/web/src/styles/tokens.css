@@ -1,0 +1,133 @@
+/* Google Fonts: Fraunces (Headings), Instrument Sans (Body/UI), Noto Sans Devanagari (Hindi), JetBrains Mono (Metrics) */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* AgriSense Palette (Day: Sunlit Field Notebook) */
+  --color-paper: #F4EFE4;
+  --color-paper-warm: #FAF6ED;
+  --color-paper-muted: #EAE3D2;
+  --color-forest: #1F3A2B;
+  --color-forest-dark: #14271C;
+  --color-forest-light: #2C4E3B;
+  --color-moss: #5C7A3E;
+  --color-moss-light: #739651;
+  --color-marigold: #E0A100;
+  --color-marigold-light: #F5B71A;
+  --color-terracotta: #C4582F;
+  --color-terracotta-light: #D86E45;
+  --color-soil: #2B2118;
+  --color-soil-muted: #584C42;
+  --color-clay: #8E7E70;
+  --color-clay-light: #D8CFC4;
+  --color-border: #D3C8B8;
+
+  /* Typography defaults */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Instrument Sans', 'Noto Sans Devanagari', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-hindi: 'Noto Sans Devanagari', 'Mukta', sans-serif;
+
+  /* Accessibility minimum tap targets */
+  --tap-target-min: 44px;
+  --tap-target-simple: 56px;
+}
+
+.dark, .night-field {
+  /* AgriSense Palette (Night Field: Nocturnal Himalayan Terrace) */
+  --color-paper: #0F1813;
+  --color-paper-warm: #15221B;
+  --color-paper-muted: #1A2A22;
+  --color-forest: #EDE7DA;
+  --color-forest-dark: #FFFFFF;
+  --color-forest-light: #D3CBC0;
+  --color-moss: #7BA458;
+  --color-moss-light: #94BE6E;
+  --color-marigold: #F2B31E;
+  --color-marigold-light: #FFCA47;
+  --color-terracotta: #DF6D41;
+  --color-terracotta-light: #E8845D;
+  --color-soil: #EDE7DA;
+  --color-soil-muted: #A69E92;
+  --color-clay: #415549;
+  --color-clay-light: #2B3B31;
+  --color-border: #27382F;
+}
+
+/* Base Body Styles */
+body {
+  background-color: var(--color-paper);
+  color: var(--color-soil);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Devanagari font adjustments to prevent matra clipping */
+:lang(hi), .font-hindi {
+  font-family: var(--font-hindi);
+  line-height: 1.65;
+  font-size: 104%; /* Slight visual optical sizing parity */
+}
+
+/* Paper Grain Texture Overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(43, 33, 24, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.dark .paper-grain {
+  background-image: radial-gradient(rgba(237, 231, 218, 0.03) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Topographic Contour Background Line Utility */
+.contour-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60 C 30 50, 60 70, 120 55 M0 30 C 40 20, 80 40, 120 25 M0 90 C 35 85, 75 105, 120 85' fill='none' stroke='%238E7E70' stroke-width='0.5' stroke-opacity='0.18'/%3E%3C/svg%3E");
+}
+
+/* Authentic Field Stamp Styling */
+.stamp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 3px;
+  border: 1.5px dashed currentColor;
+  box-shadow: 0 1px 2px rgba(43, 33, 24, 0.08);
+  position: relative;
+}
+
+/* Hand-drawn Underline Stroke */
+.drawn-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.drawn-underline::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  bottom: -4px;
+  right: -2px;
+  height: 4px;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='6' viewBox='0 0 100 6' preserveAspectRatio='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 4 Q 30 1, 60 4 T 100 2' fill='none' stroke='%23E0A100' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+
+/* Focus Ring for WCAG AA Accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-marigold);
+  outline-offset: 2px;
+}

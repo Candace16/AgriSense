@@ -1,0 +1,76 @@
+# Virtual environments & local Python runtimes
+.venv/
+.venv*/
+venv/
+env/
+ENV/
+artifacts/runtime/
+*.nupkg
+
+# Python caches, bytecode, and test/coverage artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment variables & local secrets (keep .env.example and Vite env presets)
+.env
+.env.local
+.env.*.local
+
+# Local databases & logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+
+# Raw datasets & large generated manifests
+agrisense/data/raw/
+agrisense/ml/data/
+ml/data/
+agrisense/data/prepared/**/manifest.jsonl
+agrisense/data/prepared/**/reproduction/
+
+# Trained/pretrained binary weights, checkpoints, and training run outputs
+*.keras
+*.h5
+*.hdf5
+*.tflite
+*.npz
+*.pth
+*.pt
+*.onnx
+checkpoints/
+runs/
+models/releases/
+
+# Node / Web frontend build artifacts
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Android / Capacitor / Gradle build & local IDE state
+.gradle/
+.kotlin/
+**/android/build/
+**/android/app/build/
+**/android/local.properties
+**/android/capacitor-cordova-android-plugins/
+
+# IDE & OS metadata
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo

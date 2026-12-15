@@ -1,0 +1,36 @@
+{
+  "v1_sha256": {
+    "audit.json": "2ed099e2f89b4c1bfdf4d98b9d89942119fb41cc8bbbf9c7944e2b258ada599d",
+    "class_labels.json": "55d5952bdf013a9a40a78f1467a5874e293dbfeddb437b4b8423a0ec3bab782d",
+    "manifest.jsonl": "1beeebda47c1d3463acb1e9c97cba6882d91b48c6c77bde44510c19263d8cdd5",
+    "review_matches.jsonl": "024b61878d67e20a2e2ff8e3a164f12528a3d208e098ea14466e7f5f47bc4cdb"
+  },
+  "reproduced_sha256": {
+    "audit.json": "d848afe27584d0fcfb18c3a0cbbb711369c8828022932ad6d2d384083af864f9",
+    "class_labels.json": "55d5952bdf013a9a40a78f1467a5874e293dbfeddb437b4b8423a0ec3bab782d",
+    "manifest.jsonl": "90efe911a31226a0e226f60a0b096c9367b984a088b31268f69ebc50df0aa634",
+    "review_matches.jsonl": "024b61878d67e20a2e2ff8e3a164f12528a3d208e098ea14466e7f5f47bc4cdb"
+  },
+  "matching_source_rows": 54305,
+  "excluded": 21,
+  "holdout_all_verified": 15454,
+  "partition_totals": {
+    "train": 38830,
+    "validation": 7725,
+    "test": 7729
+  },
+  "partitions_changed_from_v1": {
+    "test -> train": 3540,
+    "validation -> train": 4275,
+    "train -> train": 31015,
+    "train -> validation": 4100,
+    "test -> test": 2022,
+    "test -> validation": 2052,
+    "train -> test": 3935,
+    "validation -> test": 1772,
+    "validation -> validation": 1573
+  },
+  "review_pairs_checked": 5,
+  "new_verified_leaf_ids": 351,
+  "cross_partition_hash_or_group_violations": 0
+}

@@ -1,0 +1,14 @@
+{
+  "source": "https://storage.googleapis.com/tensorflow/keras-applications/mobilenet_v2/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_1.0_160_no_top.h5",
+  "keras_reference": "https://github.com/keras-team/keras/blob/v3.15.1/keras/src/applications/mobilenet_v2.py",
+  "filename": "mobilenet_v2_weights_tf_dim_ordering_tf_kernels_1.0_160_no_top.h5",
+  "sha256": "1e9310d901d6e4346c8b4d89ad04267c3299ccf252dbe2641dd2b0eb048bf04e",
+  "bytes": 9406464,
+  "input_shape": [
+    160,
+    160,
+    3
+  ],
+  "alpha": 1,
+  "include_top": false
+}

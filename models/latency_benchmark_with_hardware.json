@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-10-23T12:43:52.686737",
+  "hardware_specs": {
+    "os": "Windows",
+    "os_release": "11",
+    "os_version": "10.0.26200",
+    "architecture": "AMD64",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "cpu_count_logical": 8,
+    "python_version": "3.14.4",
+    "ram_total_gb": "psutil_not_installed",
+    "gpu_available": false,
+    "gpu_devices": []
+  },
+  "benchmark_requests": 20,
+  "keras_model": {
+    "status": "skipped",
+    "reason": "Model not found at ./models/centralized_mobilenetv2.keras"
+  },
+  "tflite_model": {
+    "status": "skipped",
+    "reason": "TFLite model not found at ./models/agrisense_quantized.tflite"
+  }
+}

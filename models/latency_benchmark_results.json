@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-10-23T12:18:57.824417",
+  "data_mode": "synthetic",
+  "disclaimer": "synthetic data, not a real result",
+  "benchmark_requests_per_model": 200,
+  "keras_model": {
+    "model_path": "./models/agrisense_mobilenetv2.keras",
+    "metrics": {
+      "num_requests": 200,
+      "mean_ms": 0.1,
+      "min_ms": 0.07,
+      "max_ms": 0.22,
+      "p50_ms": 0.08,
+      "p90_ms": 0.13,
+      "p95_ms": 0.15,
+      "p99_ms": 0.16,
+      "target_sla_under_3s": true
+    }
+  },
+  "tflite_model": {
+    "model_path": "./models/agrisense_quantized.tflite",
+    "metrics": {
+      "num_requests": 200,
+      "mean_ms": 12.23,
+      "min_ms": 7.1,
+      "max_ms": 17.01,
+      "p50_ms": 12.34,
+      "p90_ms": 14.02,
+      "p95_ms": 14.26,
+      "p99_ms": 16.24,
+      "target_sla_under_3s": true
+    }
+  },
+  "speedup_factor_tflite_vs_keras": 0.01
+}

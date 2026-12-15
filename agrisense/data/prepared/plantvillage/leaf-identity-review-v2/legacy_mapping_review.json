@@ -1,0 +1,50 @@
+{
+  "classes": {
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "trainRecords": 83,
+      "testRecords": 104,
+      "sharedCaptureNameKeys": 6
+    },
+    "Corn_(maize)___Common_rust_": {
+      "trainRecords": 199,
+      "testRecords": 233,
+      "sharedCaptureNameKeys": 0
+    },
+    "Corn_(maize)___healthy": {
+      "trainRecords": 212,
+      "testRecords": 221,
+      "sharedCaptureNameKeys": 48
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "trainRecords": 132,
+      "testRecords": 222,
+      "sharedCaptureNameKeys": 6
+    },
+    "Grape___healthy": {
+      "trainRecords": 67,
+      "testRecords": 79,
+      "sharedCaptureNameKeys": 0
+    },
+    "Squash___Powdery_mildew": {
+      "trainRecords": 270,
+      "testRecords": 379,
+      "sharedCaptureNameKeys": 0
+    },
+    "Tomato___Target_Spot": {
+      "trainRecords": 211,
+      "testRecords": 257,
+      "sharedCaptureNameKeys": 0
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "trainRecords": 65,
+      "testRecords": 78,
+      "sharedCaptureNameKeys": 0
+    }
+  },
+  "targetSpotLeafGroups": {
+    "legacyTrain": 167,
+    "legacyTest": 187,
+    "shared": 86
+  },
+  "decision": "Legacy image partition labels are not independent-leaf evidence."
+}

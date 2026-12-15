@@ -1,0 +1,96 @@
+{
+  "timestamp": "2026-10-23T12:18:36.278038",
+  "data_mode": "synthetic",
+  "is_synthetic": true,
+  "disclaimer": "synthetic data, not a real result",
+  "headline_accuracy": "REFUSED_SYNTHETIC_DATA",
+  "overall": {
+    "top1_accuracy": "SUPPRESSED (synthetic data)",
+    "top3_accuracy": "SUPPRESSED (synthetic data)",
+    "expected_calibration_error": 0.4188,
+    "healthy_class_false_positive_rate": 0.0273,
+    "total_evaluated_samples": 100
+  },
+  "latency_ms": {
+    "p50": 0.2,
+    "p95": 0.26,
+    "p99": 0.31,
+    "sla_met": true
+  },
+  "per_class_summary": {
+    "Apple___Apple_scab": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "false_positive_rate": 0.0619,
+      "support": 3
+    },
+    "Apple___Black_rot": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "false_positive_rate": 0.0412,
+      "support": 3
+    },
+    "Apple___Cedar_apple_rust": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "false_positive_rate": 0.0612,
+      "support": 2
+    },
+    "Apple___healthy": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1_score": 0.3333,
+      "false_positive_rate": 0.0306,
+      "support": 2
+    },
+    "Blueberry___healthy": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "false_positive_rate": 0.0101,
+      "support": 1
+    },
+    "Cherry_(including_sour)___Powdery_mildew": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "false_positive_rate": 0.0309,
+      "support": 3
+    },
+    "Cherry_(including_sour)___healthy": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "false_positive_rate": 0.0206,
+      "support": 3
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "false_positive_rate": 0.01,
+      "support": 0
+    },
+    "Corn_(maize)___Common_rust_": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "false_positive_rate": 0.0,
+      "support": 6
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1_score": 0.3333,
+      "false_positive_rate": 0.0104,
+      "support": 4
+    }
+  },
+  "confusion_matrix_shape": [
+    38,
+    38
+  ]
+}

@@ -1,0 +1,8 @@
+# Install alongside the existing TensorFlow lock in a workspace-only target.
+fastapi==0.168.1
+uvicorn==0.57.0
+httpx==0.29.0
+python-multipart==0.0.34
+sqlalchemy==2.1.10
+pytest==9.2.0
+python-dotenv==1.2.4

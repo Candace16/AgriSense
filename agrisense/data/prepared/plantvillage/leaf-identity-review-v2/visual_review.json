@@ -1,0 +1,31 @@
+{
+  "targetSpot": {
+    "sampledWorkbookLeafIds": [
+      1,
+      2,
+      50,
+      51,
+      175,
+      176,
+      195,
+      196,
+      255,
+      256,
+      350,
+      351
+    ],
+    "sourceImagesInspected": 48,
+    "findings": "Visible margins, venation and markings agree within the sampled four-image groups under changed lighting and pose. Neighboring sampled groups show distinguishable features. The visual evidence corroborates the class-specific workbook match, but does not independently verify all 351 groups or plant-level independence.",
+    "decision": "Include workbook-linked Target Spot leaves as verified metadata groups."
+  },
+  "copyNameSamples": {
+    "examples": [
+      "corn healthy R.S_HL 0607",
+      "corn healthy R.S_HL 8315",
+      "corn northern leaf blight RS_NLB 4044",
+      "corn gray leaf spot RS_GLSp 4378"
+    ],
+    "findings": "Some same-stem photos show corroborating veins and lesions; crop or orientation changes in other examples weaken visual inference. There is no evidence that separate filename stems correspond to independent physical leaves.",
+    "decision": "Keep all uncovered classes train-only. Do not promote additional visual-only or copy-name-only identities."
+  }
+}

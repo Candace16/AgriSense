@@ -1,0 +1,114 @@
+version: '3.8'
+
+services:
+  # ----------------------------------------------------
+  # Spatial Database: PostgreSQL + PostGIS extension
+  # ----------------------------------------------------
+  db:
+    image: postgis/postgis:15-3.3
+    container_name: agrisense-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-agrisense_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-agrisense_secure_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-agrisense_spatial}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agrisense_user -d agrisense_spatial"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - agrisense-net
+
+  # ----------------------------------------------------
+  # In-Memory Cache & Message Broker: Redis
+  # ----------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: agrisense-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    networks:
+      - agrisense-net
+
+  # ----------------------------------------------------
+  # Inference Backend: FastAPI Service
+  # ----------------------------------------------------
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.api
+    container_name: agrisense-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://agrisense_user:agrisense_secure_pass@db:5432/agrisense_spatial
+      - REDIS_URL=redis://redis:6379/0
+      - CONFIDENCE_THRESHOLD=0.65
+      - P95_LATENCY_MAX_MS=3000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../models:/app/models
+      - ../knowledge:/app/agrisense/knowledge
+    networks:
+      - agrisense-net
+
+  # ----------------------------------------------------
+  # Federated Learning Aggregation Server (Flower)
+  # ----------------------------------------------------
+  fl-server:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.fl
+    container_name: agrisense-fl-server
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - fl_checkpoints:/app/checkpoints
+    command: ["python", "-m", "agrisense.fl.server", "--address", "0.0.0.0:8080", "--rounds", "5", "--min_clients", "5", "--checkpoint_dir", "/app/checkpoints"]
+    networks:
+      - agrisense-net
+
+  # ----------------------------------------------------
+  # 5-Node Edge Simulator Container
+  # (Simulates Uttarakhand nodes sending only weights)
+  # ----------------------------------------------------
+  fl-simulation:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.fl
+    container_name: agrisense-fl-simulation
+    depends_on:
+      - fl-server
+    volumes:
+      - fl_checkpoints:/app/checkpoints
+    command: ["python", "-m", "agrisense.fl.simulate", "--nodes", "5", "--rounds", "3", "--checkpoint_dir", "/app/checkpoints"]
+    networks:
+      - agrisense-net
+
+networks:
+  agrisense-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  fl_checkpoints:

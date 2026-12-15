@@ -1,0 +1,1110 @@
+{
+  "confirmed_leaf_ids": 7944,
+  "evidence_files": {
+    "aliases_sha256": "7f9b4540dc7f21030e792cac47c324c3adaec95340572e1d2010fd4e47e78e1e",
+    "leaf_map_sha256": "53019f4bb35427ea858281e12ef4f0b34b68e29c8a9b026bda94b6f4135c7e32"
+  },
+  "exact_duplicate_label_conflicts": 0,
+  "exact_duplicate_representatives": 21,
+  "exclusion_reasons": {
+    "exact_duplicate": 21
+  },
+  "grouping_statuses_all_valid": {
+    "candidate_only": 2,
+    "confirmed_repeat_without_leaf_id": 8,
+    "exact_match_without_leaf_id": 28,
+    "unresolved": 11752,
+    "verified_leaf": 42515
+  },
+  "grouping_statuses_included": {
+    "candidate_only": 2,
+    "confirmed_repeat_without_leaf_id": 8,
+    "exact_match_without_leaf_id": 14,
+    "unresolved": 11752,
+    "verified_leaf": 42508
+  },
+  "images_excluded": 21,
+  "images_included": 54284,
+  "images_scanned": 54305,
+  "insufficient_held_out_group_support": {
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "test": 0,
+      "validation": 0
+    },
+    "Corn_(maize)___Common_rust_": {
+      "test": 0,
+      "validation": 0
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "test": 0,
+      "validation": 0
+    },
+    "Corn_(maize)___healthy": {
+      "test": 0,
+      "validation": 0
+    },
+    "Grape___healthy": {
+      "test": 0,
+      "validation": 0
+    },
+    "Squash___Powdery_mildew": {
+      "test": 0,
+      "validation": 0
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "test": 0,
+      "validation": 0
+    }
+  },
+  "leaf_metadata_statuses": {
+    "matched": 41894,
+    "missing": 11790,
+    "reviewed_alias": 621
+  },
+  "limitations": [
+    "Unresolved, conflicting, and repeat-without-leaf identities are train-only.",
+    "A review match conservatively co-locates images and does not establish physical leaf identity.",
+    "Visually different repeat captures may evade the match check where leaf metadata is missing.",
+    "Exact cross-class duplicates are all excluded. Other cross-class candidates require review.",
+    "This split estimates performance on PlantVillage and does not validate field performance."
+  ],
+  "manifest_sha256": "90efe911a31226a0e226f60a0b096c9367b984a088b31268f69ebc50df0aa634",
+  "matches": {
+    "confirmed_repeat_matches": 4,
+    "cross_class_review_matches": 0,
+    "review_matches": 1
+  },
+  "minimum_independent_held_out_groups_per_class": 5,
+  "near_match_policy": {
+    "maximum_difference_hash_bits": 4,
+    "maximum_mean_color_delta_per_channel": 9,
+    "requires_review_unless_copy_name_corroborates_match": true,
+    "review_matches_share_partition": true
+  },
+  "partitions": {
+    "test": {
+      "images": 7729,
+      "images_without_verified_leaf": 0,
+      "review_adjusted_independent_groups": 1418,
+      "split_groups": 1418,
+      "verified_leaf_groups": 1418
+    },
+    "train": {
+      "images": 38830,
+      "images_without_verified_leaf": 11776,
+      "review_adjusted_independent_groups": 5107,
+      "split_groups": 16878,
+      "verified_leaf_groups": 5107
+    },
+    "validation": {
+      "images": 7725,
+      "images_without_verified_leaf": 0,
+      "review_adjusted_independent_groups": 1419,
+      "split_groups": 1419,
+      "verified_leaf_groups": 1419
+    }
+  },
+  "per_class": {
+    "Apple___Apple_scab": {
+      "class_index": 0,
+      "partitions": {
+        "test": {
+          "images": 101,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 15,
+          "split_groups": 15,
+          "verified_leaf_groups": 15
+        },
+        "train": {
+          "images": 428,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 77,
+          "split_groups": 77,
+          "verified_leaf_groups": 77
+        },
+        "validation": {
+          "images": 101,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 16,
+          "split_groups": 16,
+          "verified_leaf_groups": 16
+        }
+      }
+    },
+    "Apple___Black_rot": {
+      "class_index": 1,
+      "partitions": {
+        "test": {
+          "images": 106,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 11,
+          "split_groups": 11,
+          "verified_leaf_groups": 11
+        },
+        "train": {
+          "images": 409,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 49,
+          "split_groups": 49,
+          "verified_leaf_groups": 49
+        },
+        "validation": {
+          "images": 106,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 11,
+          "split_groups": 11,
+          "verified_leaf_groups": 11
+        }
+      }
+    },
+    "Apple___Cedar_apple_rust": {
+      "class_index": 2,
+      "partitions": {
+        "test": {
+          "images": 44,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 11,
+          "split_groups": 11,
+          "verified_leaf_groups": 11
+        },
+        "train": {
+          "images": 187,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 47,
+          "split_groups": 47,
+          "verified_leaf_groups": 47
+        },
+        "validation": {
+          "images": 44,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 11,
+          "split_groups": 11,
+          "verified_leaf_groups": 11
+        }
+      }
+    },
+    "Apple___healthy": {
+      "class_index": 3,
+      "partitions": {
+        "test": {
+          "images": 270,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 39,
+          "split_groups": 39,
+          "verified_leaf_groups": 39
+        },
+        "train": {
+          "images": 1093,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 178,
+          "split_groups": 178,
+          "verified_leaf_groups": 178
+        },
+        "validation": {
+          "images": 275,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 40,
+          "split_groups": 40,
+          "verified_leaf_groups": 40
+        }
+      }
+    },
+    "Blueberry___healthy": {
+      "class_index": 4,
+      "partitions": {
+        "test": {
+          "images": 257,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 25,
+          "split_groups": 25,
+          "verified_leaf_groups": 25
+        },
+        "train": {
+          "images": 988,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 110,
+          "split_groups": 110,
+          "verified_leaf_groups": 110
+        },
+        "validation": {
+          "images": 257,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 25,
+          "split_groups": 25,
+          "verified_leaf_groups": 25
+        }
+      }
+    },
+    "Cherry_(including_sour)___Powdery_mildew": {
+      "class_index": 5,
+      "partitions": {
+        "test": {
+          "images": 182,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 9,
+          "split_groups": 9,
+          "verified_leaf_groups": 9
+        },
+        "train": {
+          "images": 692,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 47,
+          "split_groups": 47,
+          "verified_leaf_groups": 47
+        },
+        "validation": {
+          "images": 178,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 9,
+          "split_groups": 9,
+          "verified_leaf_groups": 9
+        }
+      }
+    },
+    "Cherry_(including_sour)___healthy": {
+      "class_index": 6,
+      "partitions": {
+        "test": {
+          "images": 146,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 17,
+          "split_groups": 17,
+          "verified_leaf_groups": 17
+        },
+        "train": {
+          "images": 562,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 71,
+          "split_groups": 71,
+          "verified_leaf_groups": 71
+        },
+        "validation": {
+          "images": 146,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 17,
+          "split_groups": 17,
+          "verified_leaf_groups": 17
+        }
+      }
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "class_index": 7,
+      "partitions": {
+        "test": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        },
+        "train": {
+          "images": 513,
+          "images_without_verified_leaf": 513,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 513,
+          "verified_leaf_groups": 0
+        },
+        "validation": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        }
+      }
+    },
+    "Corn_(maize)___Common_rust_": {
+      "class_index": 8,
+      "partitions": {
+        "test": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        },
+        "train": {
+          "images": 1192,
+          "images_without_verified_leaf": 1192,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 1192,
+          "verified_leaf_groups": 0
+        },
+        "validation": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        }
+      }
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "class_index": 9,
+      "partitions": {
+        "test": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        },
+        "train": {
+          "images": 985,
+          "images_without_verified_leaf": 985,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 984,
+          "verified_leaf_groups": 0
+        },
+        "validation": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        }
+      }
+    },
+    "Corn_(maize)___healthy": {
+      "class_index": 10,
+      "partitions": {
+        "test": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        },
+        "train": {
+          "images": 1162,
+          "images_without_verified_leaf": 1162,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 1159,
+          "verified_leaf_groups": 0
+        },
+        "validation": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        }
+      }
+    },
+    "Grape___Black_rot": {
+      "class_index": 11,
+      "partitions": {
+        "test": {
+          "images": 184,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 46,
+          "split_groups": 46,
+          "verified_leaf_groups": 46
+        },
+        "train": {
+          "images": 812,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 203,
+          "split_groups": 203,
+          "verified_leaf_groups": 203
+        },
+        "validation": {
+          "images": 184,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 46,
+          "split_groups": 46,
+          "verified_leaf_groups": 46
+        }
+      }
+    },
+    "Grape___Esca_(Black_Measles)": {
+      "class_index": 12,
+      "partitions": {
+        "test": {
+          "images": 219,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 55,
+          "split_groups": 55,
+          "verified_leaf_groups": 55
+        },
+        "train": {
+          "images": 948,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 237,
+          "split_groups": 237,
+          "verified_leaf_groups": 237
+        },
+        "validation": {
+          "images": 216,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 54,
+          "split_groups": 54,
+          "verified_leaf_groups": 54
+        }
+      }
+    },
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+      "class_index": 13,
+      "partitions": {
+        "test": {
+          "images": 168,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 42,
+          "split_groups": 42,
+          "verified_leaf_groups": 42
+        },
+        "train": {
+          "images": 740,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 185,
+          "split_groups": 185,
+          "verified_leaf_groups": 185
+        },
+        "validation": {
+          "images": 168,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 42,
+          "split_groups": 42,
+          "verified_leaf_groups": 42
+        }
+      }
+    },
+    "Grape___healthy": {
+      "class_index": 14,
+      "partitions": {
+        "test": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        },
+        "train": {
+          "images": 423,
+          "images_without_verified_leaf": 423,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 423,
+          "verified_leaf_groups": 0
+        },
+        "validation": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        }
+      }
+    },
+    "Orange___Haunglongbing_(Citrus_greening)": {
+      "class_index": 15,
+      "partitions": {
+        "test": {
+          "images": 867,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 133,
+          "split_groups": 133,
+          "verified_leaf_groups": 133
+        },
+        "train": {
+          "images": 3773,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 725,
+          "split_groups": 725,
+          "verified_leaf_groups": 725
+        },
+        "validation": {
+          "images": 867,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 133,
+          "split_groups": 133,
+          "verified_leaf_groups": 133
+        }
+      }
+    },
+    "Peach___Bacterial_spot": {
+      "class_index": 16,
+      "partitions": {
+        "test": {
+          "images": 391,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 53,
+          "split_groups": 53,
+          "verified_leaf_groups": 53
+        },
+        "train": {
+          "images": 1520,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 227,
+          "split_groups": 227,
+          "verified_leaf_groups": 227
+        },
+        "validation": {
+          "images": 386,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 52,
+          "split_groups": 52,
+          "verified_leaf_groups": 52
+        }
+      }
+    },
+    "Peach___healthy": {
+      "class_index": 17,
+      "partitions": {
+        "test": {
+          "images": 58,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 8,
+          "split_groups": 8,
+          "verified_leaf_groups": 8
+        },
+        "train": {
+          "images": 245,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 41,
+          "split_groups": 41,
+          "verified_leaf_groups": 41
+        },
+        "validation": {
+          "images": 57,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 8,
+          "split_groups": 8,
+          "verified_leaf_groups": 8
+        }
+      }
+    },
+    "Pepper,_bell___Bacterial_spot": {
+      "class_index": 18,
+      "partitions": {
+        "test": {
+          "images": 156,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 24,
+          "split_groups": 24,
+          "verified_leaf_groups": 24
+        },
+        "train": {
+          "images": 684,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 127,
+          "split_groups": 127,
+          "verified_leaf_groups": 127
+        },
+        "validation": {
+          "images": 157,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 24,
+          "split_groups": 24,
+          "verified_leaf_groups": 24
+        }
+      }
+    },
+    "Pepper,_bell___healthy": {
+      "class_index": 19,
+      "partitions": {
+        "test": {
+          "images": 248,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 25,
+          "split_groups": 25,
+          "verified_leaf_groups": 25
+        },
+        "train": {
+          "images": 981,
+          "images_without_verified_leaf": 2,
+          "review_adjusted_independent_groups": 115,
+          "split_groups": 117,
+          "verified_leaf_groups": 115
+        },
+        "validation": {
+          "images": 249,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 25,
+          "split_groups": 25,
+          "verified_leaf_groups": 25
+        }
+      }
+    },
+    "Potato___Early_blight": {
+      "class_index": 20,
+      "partitions": {
+        "test": {
+          "images": 156,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 39,
+          "split_groups": 39,
+          "verified_leaf_groups": 39
+        },
+        "train": {
+          "images": 688,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 172,
+          "split_groups": 172,
+          "verified_leaf_groups": 172
+        },
+        "validation": {
+          "images": 156,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 39,
+          "split_groups": 39,
+          "verified_leaf_groups": 39
+        }
+      }
+    },
+    "Potato___Late_blight": {
+      "class_index": 21,
+      "partitions": {
+        "test": {
+          "images": 156,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 39,
+          "split_groups": 39,
+          "verified_leaf_groups": 39
+        },
+        "train": {
+          "images": 688,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 172,
+          "split_groups": 172,
+          "verified_leaf_groups": 172
+        },
+        "validation": {
+          "images": 156,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 39,
+          "split_groups": 39,
+          "verified_leaf_groups": 39
+        }
+      }
+    },
+    "Potato___healthy": {
+      "class_index": 22,
+      "partitions": {
+        "test": {
+          "images": 24,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 6,
+          "split_groups": 6,
+          "verified_leaf_groups": 6
+        },
+        "train": {
+          "images": 104,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 26,
+          "split_groups": 26,
+          "verified_leaf_groups": 26
+        },
+        "validation": {
+          "images": 24,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 6,
+          "split_groups": 6,
+          "verified_leaf_groups": 6
+        }
+      }
+    },
+    "Raspberry___healthy": {
+      "class_index": 23,
+      "partitions": {
+        "test": {
+          "images": 66,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 6,
+          "split_groups": 6,
+          "verified_leaf_groups": 6
+        },
+        "train": {
+          "images": 242,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 25,
+          "split_groups": 25,
+          "verified_leaf_groups": 25
+        },
+        "validation": {
+          "images": 63,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 6,
+          "split_groups": 6,
+          "verified_leaf_groups": 6
+        }
+      }
+    },
+    "Soybean___healthy": {
+      "class_index": 24,
+      "partitions": {
+        "test": {
+          "images": 871,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 80,
+          "split_groups": 80,
+          "verified_leaf_groups": 80
+        },
+        "train": {
+          "images": 3347,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 349,
+          "split_groups": 349,
+          "verified_leaf_groups": 349
+        },
+        "validation": {
+          "images": 872,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 80,
+          "split_groups": 80,
+          "verified_leaf_groups": 80
+        }
+      }
+    },
+    "Squash___Powdery_mildew": {
+      "class_index": 25,
+      "partitions": {
+        "test": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        },
+        "train": {
+          "images": 1835,
+          "images_without_verified_leaf": 1835,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 1835,
+          "verified_leaf_groups": 0
+        },
+        "validation": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        }
+      }
+    },
+    "Strawberry___Leaf_scorch": {
+      "class_index": 26,
+      "partitions": {
+        "test": {
+          "images": 189,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 17,
+          "split_groups": 17,
+          "verified_leaf_groups": 17
+        },
+        "train": {
+          "images": 731,
+          "images_without_verified_leaf": 333,
+          "review_adjusted_independent_groups": 41,
+          "split_groups": 374,
+          "verified_leaf_groups": 41
+        },
+        "validation": {
+          "images": 189,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 17,
+          "split_groups": 17,
+          "verified_leaf_groups": 17
+        }
+      }
+    },
+    "Strawberry___healthy": {
+      "class_index": 27,
+      "partitions": {
+        "test": {
+          "images": 72,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 18,
+          "split_groups": 18,
+          "verified_leaf_groups": 18
+        },
+        "train": {
+          "images": 312,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 79,
+          "split_groups": 79,
+          "verified_leaf_groups": 79
+        },
+        "validation": {
+          "images": 72,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 18,
+          "split_groups": 18,
+          "verified_leaf_groups": 18
+        }
+      }
+    },
+    "Tomato___Bacterial_spot": {
+      "class_index": 28,
+      "partitions": {
+        "test": {
+          "images": 335,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 84,
+          "split_groups": 84,
+          "verified_leaf_groups": 84
+        },
+        "train": {
+          "images": 1456,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 364,
+          "split_groups": 364,
+          "verified_leaf_groups": 364
+        },
+        "validation": {
+          "images": 336,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 84,
+          "split_groups": 84,
+          "verified_leaf_groups": 84
+        }
+      }
+    },
+    "Tomato___Early_blight": {
+      "class_index": 29,
+      "partitions": {
+        "test": {
+          "images": 156,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 39,
+          "split_groups": 39,
+          "verified_leaf_groups": 39
+        },
+        "train": {
+          "images": 685,
+          "images_without_verified_leaf": 1,
+          "review_adjusted_independent_groups": 171,
+          "split_groups": 172,
+          "verified_leaf_groups": 171
+        },
+        "validation": {
+          "images": 159,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 40,
+          "split_groups": 40,
+          "verified_leaf_groups": 40
+        }
+      }
+    },
+    "Tomato___Late_blight": {
+      "class_index": 30,
+      "partitions": {
+        "test": {
+          "images": 300,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 75,
+          "split_groups": 75,
+          "verified_leaf_groups": 75
+        },
+        "train": {
+          "images": 1301,
+          "images_without_verified_leaf": 981,
+          "review_adjusted_independent_groups": 80,
+          "split_groups": 1060,
+          "verified_leaf_groups": 80
+        },
+        "validation": {
+          "images": 300,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 75,
+          "split_groups": 75,
+          "verified_leaf_groups": 75
+        }
+      }
+    },
+    "Tomato___Leaf_Mold": {
+      "class_index": 31,
+      "partitions": {
+        "test": {
+          "images": 152,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 38,
+          "split_groups": 38,
+          "verified_leaf_groups": 38
+        },
+        "train": {
+          "images": 652,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 163,
+          "split_groups": 163,
+          "verified_leaf_groups": 163
+        },
+        "validation": {
+          "images": 148,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 37,
+          "split_groups": 37,
+          "verified_leaf_groups": 37
+        }
+      }
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "class_index": 32,
+      "partitions": {
+        "test": {
+          "images": 280,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 70,
+          "split_groups": 70,
+          "verified_leaf_groups": 70
+        },
+        "train": {
+          "images": 1211,
+          "images_without_verified_leaf": 771,
+          "review_adjusted_independent_groups": 110,
+          "split_groups": 881,
+          "verified_leaf_groups": 110
+        },
+        "validation": {
+          "images": 280,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 70,
+          "split_groups": 70,
+          "verified_leaf_groups": 70
+        }
+      }
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "class_index": 33,
+      "partitions": {
+        "test": {
+          "images": 264,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 66,
+          "split_groups": 66,
+          "verified_leaf_groups": 66
+        },
+        "train": {
+          "images": 1148,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 287,
+          "split_groups": 287,
+          "verified_leaf_groups": 287
+        },
+        "validation": {
+          "images": 264,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 66,
+          "split_groups": 66,
+          "verified_leaf_groups": 66
+        }
+      }
+    },
+    "Tomato___Target_Spot": {
+      "class_index": 34,
+      "partitions": {
+        "test": {
+          "images": 220,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 55,
+          "split_groups": 55,
+          "verified_leaf_groups": 55
+        },
+        "train": {
+          "images": 964,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 241,
+          "split_groups": 241,
+          "verified_leaf_groups": 241
+        },
+        "validation": {
+          "images": 220,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 55,
+          "split_groups": 55,
+          "verified_leaf_groups": 55
+        }
+      }
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "class_index": 35,
+      "partitions": {
+        "test": {
+          "images": 843,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 211,
+          "split_groups": 211,
+          "verified_leaf_groups": 211
+        },
+        "train": {
+          "images": 3670,
+          "images_without_verified_leaf": 2619,
+          "review_adjusted_independent_groups": 263,
+          "split_groups": 2882,
+          "verified_leaf_groups": 263
+        },
+        "validation": {
+          "images": 844,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 211,
+          "split_groups": 211,
+          "verified_leaf_groups": 211
+        }
+      }
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "class_index": 36,
+      "partitions": {
+        "test": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        },
+        "train": {
+          "images": 373,
+          "images_without_verified_leaf": 373,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 373,
+          "verified_leaf_groups": 0
+        },
+        "validation": {
+          "images": 0,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 0,
+          "split_groups": 0,
+          "verified_leaf_groups": 0
+        }
+      }
+    },
+    "Tomato___healthy": {
+      "class_index": 37,
+      "partitions": {
+        "test": {
+          "images": 248,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 62,
+          "split_groups": 62,
+          "verified_leaf_groups": 62
+        },
+        "train": {
+          "images": 1086,
+          "images_without_verified_leaf": 586,
+          "review_adjusted_independent_groups": 125,
+          "split_groups": 711,
+          "verified_leaf_groups": 125
+        },
+        "validation": {
+          "images": 251,
+          "images_without_verified_leaf": 0,
+          "review_adjusted_independent_groups": 63,
+          "split_groups": 63,
+          "verified_leaf_groups": 63
+        }
+      }
+    }
+  },
+  "pillow_version": "12.2.0",
+  "schema_version": 1,
+  "seed": 42,
+  "source_classes": 38,
+  "target_ratios": {
+    "test": 0.15,
+    "train": 0.7,
+    "validation": 0.15
+  },
+  "validation_statuses": {
+    "valid": 54305
+  },
+  "version": "plantvillage-color-v2"
+}
