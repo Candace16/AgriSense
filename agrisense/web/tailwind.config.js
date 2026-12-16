@@ -26,8 +26,8 @@ export default {
         'clay-light': 'var(--color-clay-light)',
       },
       fontFamily: {
-        serif: ['Fraunces', 'Rozha One', 'serif'],
-        sans: ['Instrument Sans', 'Noto Sans Devanagari', 'Mukta', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'serif'],
+        sans: ['Inter', 'Noto Sans Devanagari', 'Mukta', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
         hindi: ['Noto Sans Devanagari', 'Mukta', 'sans-serif'],
       },

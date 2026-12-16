@@ -21,28 +21,8 @@ export const FieldHistoryPage: React.FC = () => {
     <main className="min-h-screen bg-paper dark:bg-paper text-soil dark:text-soil transition-colors pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 space-y-8">
         {/* Editorial Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-clay/20 pb-6">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest/10 dark:bg-moss/20 text-forest dark:text-moss text-xs font-mono mb-2">
-              <TerraceHillIcon size={14} />
-              <span>{isHi ? 'सीढ़ीदार खेत डायरी • उपचार परिणाम' : 'Terraced Field Plots • Treatment Recovery'}</span>
-            </div>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-soil dark:text-paper">
-              {t('history.title', 'Field History & Treatment Journal')}
-            </h1>
-            <p className="font-sans text-xs sm:text-sm text-soil/75 dark:text-paper/75 max-w-2xl mt-1">
-              {t(
-                'history.subtitle',
-                'Track leaf diagnoses, treatment response, and recovery timelines across your terrace plots.'
-              )}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 bg-paper dark:bg-soil/40 border border-moss/40 px-3.5 py-1.5 rounded-lg text-xs font-mono text-moss self-start md:self-auto">
-            <CheckStampIcon size={16} />
-            <span>ICAR Treatment Compliance</span>
-          </div>
-        </div>
+        <header><h1 className="cd-page-title">{t('history.title')}</h1>
+          <p className="cd-scan-tip">{t('history.subtitle')}</p></header>
 
         {/* Plot Selector Filter Toolbar */}
         <div className="bg-paper dark:bg-soil/30 border border-clay/30 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -108,14 +88,14 @@ export const FieldHistoryPage: React.FC = () => {
           />
         </section>
 
-        {/* Before / After Treatment Response Slider */}
-        <section aria-label="Before and after comparison">
-          <BeforeAfterSlider />
-        </section>
-
         {/* Chronological Scan Ledger */}
         <section aria-label="Chronological field scan timeline">
           <ScanTimelineFeed entries={filteredEntries} />
+        </section>
+
+        {/* Before / After Treatment Response Slider */}
+        <section aria-label="Before and after comparison">
+          <BeforeAfterSlider />
         </section>
       </div>
     </main>

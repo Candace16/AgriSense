@@ -22,6 +22,7 @@ export const API_BASE_URL: string = rawBaseUrl.replace(/\/+$/, '');
 /** Helper to derive ws:// or wss:// URL from the configured API_BASE_URL */
 export function getWebSocketUrl(path: string): string {
   const cleanPath = path.replace(/^\/+/, '');
+  if (!API_BASE_URL) return window.location.origin.replace(/^http/, 'ws') + '/' + cleanPath;
   if (API_BASE_URL.startsWith('https://')) {
     return `${API_BASE_URL.replace(/^https:\/\//, 'wss://')}/${cleanPath}`;
   }

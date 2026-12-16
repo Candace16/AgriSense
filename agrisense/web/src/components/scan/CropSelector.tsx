@@ -36,42 +36,12 @@ export const CropSelector: React.FC<CropSelectorProps> = ({
   const isHi = i18n.language === 'hi';
 
   return (
-    <div className="w-full">
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        {CROPS.filter((crop) => demo || !['wheat', 'rice', 'millet'].includes(crop.id)).map((crop) => {
-          const isSelected = selectedCropId === crop.id;
-          const Icon = crop.IconComponent;
-
-          return (
-            <button
-              key={crop.id}
-              type="button"
-              disabled={disabled}
-              onClick={() => onSelectCrop(crop.id)}
-              className={`flex flex-col items-center justify-center p-3 rounded-lg border-2 transition-all min-h-[72px] text-center ${
-                isSelected
-                  ? 'border-forest dark:border-moss bg-forest/5 dark:bg-moss/15 text-forest dark:text-paper shadow-sm'
-                  : 'border-clay/30 hover:border-clay/60 bg-paper dark:bg-soil/40 text-soil dark:text-paper/80'
-              } ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:scale-[1.02]'}`}
-              aria-pressed={isSelected}
-            >
-              <div
-                className={`p-1.5 rounded-full mb-1 transition-colors ${
-                  isSelected ? 'text-forest dark:text-moss' : 'text-soil/60 dark:text-paper/60'
-                }`}
-              >
-                <Icon size={26} strokeWidth={isSelected ? 2.2 : 1.75} />
-              </div>
-              <span className="font-serif text-sm font-semibold leading-tight">
-                {isHi ? crop.nameHi : crop.nameEn}
-              </span>
-              <span className="text-[11px] font-sans opacity-60">
-                {isHi ? crop.nameEn : crop.nameHi}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+    <div className="cd-crops">
+      {CROPS.filter(crop => demo || !['wheat', 'rice', 'millet'].includes(crop.id)).map(({ id, nameEn, nameHi, IconComponent }) => (
+        <button key={id} type="button" disabled={disabled} aria-pressed={id === selectedCropId} onClick={() => onSelectCrop(id)}>
+          <IconComponent size={25} />{isHi ? nameHi : nameEn}
+        </button>
+      ))}
     </div>
   );
 };

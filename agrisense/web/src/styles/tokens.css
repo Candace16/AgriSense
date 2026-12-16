@@ -1,16 +1,15 @@
 /* Google Fonts: Fraunces (Headings), Instrument Sans (Body/UI), Noto Sans Devanagari (Hindi), JetBrains Mono (Metrics) */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../../tailwind.config.js";
 
 :root {
   /* AgriSense Palette (Day: Sunlit Field Notebook) */
-  --color-paper: #F4EFE4;
-  --color-paper-warm: #FAF6ED;
+  --color-paper: #FAF8F1;
+  --color-paper-warm: #FFFCF6;
   --color-paper-muted: #EAE3D2;
-  --color-forest: #1F3A2B;
+  --color-forest: #23583C;
   --color-forest-dark: #14271C;
   --color-forest-light: #2C4E3B;
   --color-moss: #5C7A3E;
@@ -19,15 +18,15 @@
   --color-marigold-light: #F5B71A;
   --color-terracotta: #C4582F;
   --color-terracotta-light: #D86E45;
-  --color-soil: #2B2118;
-  --color-soil-muted: #584C42;
-  --color-clay: #8E7E70;
+  --color-soil: #182C21;
+  --color-soil-muted: #526057;
+  --color-clay: #758276;
   --color-clay-light: #D8CFC4;
   --color-border: #D3C8B8;
 
   /* Typography defaults */
   --font-serif: 'Fraunces', Georgia, serif;
-  --font-sans: 'Instrument Sans', 'Noto Sans Devanagari', sans-serif;
+  --font-sans: 'Inter', 'Noto Sans Devanagari', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-hindi: 'Noto Sans Devanagari', 'Mukta', sans-serif;
 
@@ -52,7 +51,7 @@
   --color-terracotta-light: #E8845D;
   --color-soil: #EDE7DA;
   --color-soil-muted: #A69E92;
-  --color-clay: #415549;
+  --color-clay: #A6B3A8;
   --color-clay-light: #2B3B31;
   --color-border: #27382F;
 }
@@ -70,10 +69,10 @@ body {
 }
 
 /* Devanagari font adjustments to prevent matra clipping */
-:lang(hi), .font-hindi {
+html[lang="hi"] body, .font-hindi {
   font-family: var(--font-hindi);
   line-height: 1.65;
-  font-size: 104%; /* Slight visual optical sizing parity */
+
 }
 
 /* Paper Grain Texture Overlay */

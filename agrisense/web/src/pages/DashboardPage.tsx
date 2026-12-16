@@ -1,3 +1,5 @@
+import { RegionalMap } from '../components/heatmap/RegionalMap';
+import { UTTARAKHAND_HOTSPOTS } from '../mocks/heatmapData';
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -6,14 +8,14 @@ import { OutbreakAlertCard } from '../components/dashboard/OutbreakAlertCard';
 import { WeeklyTrendChart } from '../components/dashboard/WeeklyTrendChart';
 import { RecentScansFeed } from '../components/dashboard/RecentScansFeed';
 import { NodeClusterStatus } from '../components/dashboard/NodeClusterStatus';
-import { ACTIVE_OUTBREAK_ALERT } from '../mocks/dashboardData';
+import { ACTIVE_OUTBREAK_ALERT, PILOT_NODES, WEEKLY_TREND_DATA } from '../mocks/dashboardData';
 import { useApi } from '../api';
 import {
   TerraceHillIcon,
   ShieldSafeIcon,
   MagnifierIcon,
   WarningAlertIcon,
-  ChevronRightIcon,
+
 } from '../components/common/Icons';
 
 export const DashboardPage: React.FC = () => {
@@ -46,123 +48,26 @@ export const DashboardPage: React.FC = () => {
     }).catch(() => {});
   }, [api]);
 
+  const [hotspot,setHotspot] = useState(UTTARAKHAND_HOTSPOTS[0]);
+  const healthyScans = WEEKLY_TREND_DATA.reduce((sum, day) => sum + day.healthy, 0);
+  const weeklyScans = WEEKLY_TREND_DATA.reduce((sum, d) => sum + d.healthy + d.rust + d.lateBlight + d.appleScab + d.earlyBlight, 0);
+
   return (
     <main className="min-h-screen bg-paper dark:bg-paper text-soil dark:text-soil transition-colors pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 space-y-8">
-        {/* Editorial Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-clay/20 pb-6">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest/10 dark:bg-moss/20 text-forest dark:text-moss text-xs font-mono mb-2">
-              <TerraceHillIcon size={14} />
-              <span>{t('dashboard.clusterPilots', 'Uttarakhand Pilot Belt • 5 Active Nodes')}</span>
-            </div>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-soil dark:text-paper">
-              {t('dashboard.title', 'Regional Agronomy & Cluster Dashboard')}
-            </h1>
-            <p className="font-sans text-xs sm:text-sm text-soil/75 dark:text-paper/75 max-w-2xl mt-1">
-              {t(
-                'dashboard.subtitle',
-                'Real-time surveillance across 5 hill federated nodes in Uttarakhand. Privacy-preserving disease telemetry.'
-              )}
-            </p>
-          </div>
-
-          {/* Quick Action Link to Scan */}
-          <Link
-            to="/scan"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-forest text-paper hover:bg-forest/90 font-serif text-xs font-semibold self-start md:self-auto cursor-pointer shadow-sm transition-transform hover:scale-[1.02]"
-          >
-            <MagnifierIcon size={16} />
-            <span>{t('dashboard.viewScan', 'Diagnose New Leaf')}</span>
-          </Link>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 space-y-5">
+        <header><h1 className="cd-page-title">{t('dashboard.title')}</h1><p className="cd-scan-tip">{t('dashboard.subtitle')}</p></header>
+        <section className="grid grid-cols-2 xl:grid-cols-4 gap-3" aria-label={t('dashboard.title')}>
+          <StatCard label={isHi ? 'साप्ताहिक स्कैन' : 'Weekly scans'} value={weeklyScans} icon={<MagnifierIcon size={18}/>} />
+          <StatCard label={isHi ? 'स्वस्थ फ़सल' : 'Healthy scans'} value={healthyScans} icon={<ShieldSafeIcon size={18}/>} />
+          <StatCard label={isHi ? 'ध्यान दें' : 'Attention needed'} value={weeklyScans - healthyScans} icon={<WarningAlertIcon size={18}/>} />
+          <StatCard label={isHi ? 'भागीदार नोड' : 'Participating nodes'} value={PILOT_NODES.length} icon={<TerraceHillIcon size={18}/>} />
+        </section>
+        <div className="cd-analytics-grid">
+          <OutbreakAlertCard alert={activeAlert} /><WeeklyTrendChart />
+          <RecentScansFeed /><NodeClusterStatus />
         </div>
-
-        {/* 4 Stat Cards Row */}
-        <section aria-label="Key telemetry statistics" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard
-            label={t('dashboard.activeNodes', 'Active Farm Nodes')}
-            value="5"
-            stampText={isHi ? 'प्रमाणित' : 'MEASURED'}
-            stampVariant="measured"
-            footnote="Mukteshwar, Chamoli, Almora, Bhowali, Joshimath"
-            icon={<TerraceHillIcon size={20} />}
-          />
-
-          <StatCard
-            label={t('dashboard.totalScans', 'Total On-Device Scans')}
-            value="1,420"
-            stampText={isHi ? 'पुष्ट' : 'CONFIRMED'}
-            stampVariant="confirmed"
-            footnote={t('scan.demoExample')}
-            icon={<MagnifierIcon size={20} />}
-          />
-
-          <StatCard
-            label={t('dashboard.zeroTransit', 'Raw Images Uploaded')}
-            value="—"
-            stampText={isHi ? 'सुरक्षित' : 'SECURE'}
-            stampVariant="secure"
-            footnote={t('scan.subtitle')}
-            icon={<ShieldSafeIcon size={20} />}
-          />
-
-          <StatCard
-            label={t('dashboard.activeAlerts', 'Active Outbreak Warnings')}
-            value="1 Cluster"
-            stampText={isHi ? 'सक्रिय' : 'HIGH RISK'}
-            stampVariant="uncertain"
-            footnote="Late Blight spike in Nainital district"
-            icon={<WarningAlertIcon size={20} />}
-          />
-        </section>
-
-        {/* Active Outbreak Alert Banner */}
-        <section aria-label="Regional outbreak alert">
-          <OutbreakAlertCard alert={activeAlert} />
-        </section>
-
-        {/* Mid Section: Weekly Incidence Chart + Recent Scans Feed */}
-        <section aria-label="Incidence and recent scans" className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7">
-            <WeeklyTrendChart />
-          </div>
-
-          <div className="lg:col-span-5">
-            <RecentScansFeed />
-          </div>
-        </section>
-
-        {/* Federated Node Cluster Table */}
-        <section aria-label="Node cluster status">
-          <NodeClusterStatus />
-        </section>
-
-        {/* Agronomist Quick Navigation Bar */}
-        <section aria-label="Quick actions" className="bg-paper dark:bg-soil/30 border border-clay/30 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span className="font-serif text-sm font-bold text-soil dark:text-paper">
-            {t('dashboard.quickActions', 'Agronomist Quick Actions')}:
-          </span>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              to="/heatmap"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-clay/30 bg-paper dark:bg-soil/40 hover:border-forest text-soil dark:text-paper text-xs font-serif font-semibold cursor-pointer transition-colors"
-            >
-              <span>🗺️</span>
-              <span>{t('dashboard.viewHeatmap', 'Open Regional Heatmap')}</span>
-              <ChevronRightIcon size={12} />
-            </Link>
-
-            <Link
-              to="/fl-console"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-clay/30 bg-paper dark:bg-soil/40 hover:border-forest text-soil dark:text-paper text-xs font-serif font-semibold cursor-pointer transition-colors"
-            >
-              <span>⚙️</span>
-              <span>{t('dashboard.viewFlConsole', 'Open FL Console')}</span>
-              <ChevronRightIcon size={12} />
-            </Link>
-          </div>
-        </section>
+        <section className="cd-board-panel"><h2>{t('nav.heatmap')}</h2><RegionalMap hotspots={UTTARAKHAND_HOTSPOTS} selectedHotspotId={hotspot.id} onSelectHotspot={setHotspot} currentDay={20}/></section>
+        <nav className="cd-actions"><Link to="/heatmap" className="cd-button">{t('nav.heatmap')}</Link><Link to="/fl-console" className="cd-button">{t('nav.training')}</Link></nav>
       </div>
     </main>
   );

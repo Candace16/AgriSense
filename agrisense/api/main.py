@@ -19,7 +19,7 @@ except ImportError:
     pass
 
 from agrisense.api.db.session import check_db_health, init_db
-from agrisense.api.routers import alerts, health, nodes, predict, stream
+from agrisense.api.routers import accounts, alerts, health, nodes, predict, stream
 from agrisense.api.services.cache import cache_service
 from agrisense.api.services.inference import inference_engine
 from agrisense.api.services.knowledge import knowledge_service
@@ -81,6 +81,7 @@ app.add_middleware(
 )
 
 # Include Routers
+app.include_router(accounts.router)
 app.include_router(predict.router)
 app.include_router(nodes.router)
 app.include_router(alerts.router)

@@ -28,6 +28,32 @@ from sqlalchemy.orm import declarative_base
 Base = declarative_base()
 
 
+class Account(Base):
+    __tablename__ = "accounts"
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    email = Column(String(254), unique=True, nullable=False)
+    password_hash = Column(String(200), nullable=False)
+    name = Column(String(80), nullable=False)
+    role = Column(String(16), nullable=False)
+    focus = Column(String(120), nullable=False, default="")
+
+
+class AccountSession(Base):
+    __tablename__ = "account_sessions"
+    digest = Column(String(64), primary_key=True)
+    user_id = Column(String(36), ForeignKey("accounts.id"), nullable=False)
+    expires_at = Column(DateTime, nullable=False, index=True)
+
+
+class NotebookEntry(Base):
+    __tablename__ = "notebook_entries"
+    user_id = Column(String(36), ForeignKey("accounts.id"), primary_key=True)
+    key = Column(String(36), primary_key=True)
+    kind = Column(String(16), nullable=False)
+    text = Column(Text, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+
 class Detection(Base):
     __tablename__ = "detections"
 

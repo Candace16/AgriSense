@@ -7,15 +7,16 @@ interface DiagnosisResultProps {
   imageSrc: string;
   prediction: LeafPrediction;
   onReset: () => void;
+  onSaveCorrection?: (note: string) => Promise<void>;
 }
 
-export function DiagnosisResult({ demo, imageSrc, prediction, onReset }: DiagnosisResultProps) {
+export function DiagnosisResult({ demo, imageSrc, prediction, onReset, onSaveCorrection }: DiagnosisResultProps) {
   const { t, i18n } = useTranslation();
   const [activeTab, setActiveTab] = useState<'organic' | 'chemical'>('organic');
   const [speaking, setSpeaking] = useState(false);
   const [correctionOpen, setCorrectionOpen] = useState(false);
   const [note, setNote] = useState('');
-  const [feedbackStatus, setFeedbackStatus] = useState<'idle' | 'saved' | 'error'>('idle');
+  const [feedbackStatus, setFeedbackStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const top = prediction.top_prediction;
   const successful = prediction.status === 'success' && prediction.is_confident && top !== null;
   const canShowScores = successful || prediction.status === 'uncertain_retake'
@@ -49,10 +50,17 @@ export function DiagnosisResult({ demo, imageSrc, prediction, onReset }: Diagnos
     setSpeaking(true);
   }
 
-  function saveCorrection(event: FormEvent<HTMLFormElement>) {
+  async function saveCorrection(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!top || !note.trim()) return;
+    if (!top || !note.trim() || feedbackStatus === 'saving') return;
     try {
+      if (onSaveCorrection) {
+        setFeedbackStatus('saving');
+        await onSaveCorrection(note.trim());
+        setFeedbackStatus('saved');
+        setNote('');
+        return;
+      }
       const existing: unknown = JSON.parse(localStorage.getItem('agrisense_field_feedback') ?? '[]');
       if (!Array.isArray(existing)) throw new Error('Existing feedback is not a list.');
       localStorage.setItem('agrisense_field_feedback', JSON.stringify([...existing, {
@@ -72,31 +80,14 @@ export function DiagnosisResult({ demo, imageSrc, prediction, onReset }: Diagnos
 
   return (
     <section className="mx-auto max-w-3xl space-y-5" aria-label={t('scan.resultLabel')}>
-      <div className="rounded-2xl border-2 border-forest p-5 sm:p-7">
-        <div className="flex flex-wrap gap-4 items-start justify-between">
-          <div className="flex gap-4 items-start min-w-0">
-            <img src={imageSrc} alt={t('scan.leafPreview')} className="w-18 h-18 rounded-xl object-cover shrink-0" />
-            <div className="min-w-0">
-              {demo && <p className="text-sm font-semibold">{t('scan.demoExample')}</p>}
-              {successful && <p className="text-sm">{top.crop}</p>}
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold break-words">{title}</h2>
-              {successful && (
-                <p className="mt-1 text-sm">{t('scan.confidence')} {confidenceFormat.format(top.confidence)}</p>
-              )}
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {typeof window !== 'undefined' && 'speechSynthesis' in window && (
-              <button type="button" aria-pressed={speaking} onClick={toggleAudio} className="rounded-lg border border-clay/40 px-3 py-2 text-sm">
-                {t(speaking ? 'scan.stopReadAloud' : 'scan.readAloud')}
-              </button>
-            )}
-            <button type="button" onClick={onReset} className="rounded-lg bg-forest text-white px-3 py-2 text-sm">
-              {t('scan.scanAnother')}
-            </button>
-          </div>
+      <div>
+        <img src={imageSrc} alt={t('scan.leafPreview')} className="cd-result-photo" />
+        {demo && <p className="text-sm font-semibold text-moss">{t('scan.demoExample')}</p>}
+        <div className="cd-result-heading">
+          <div><h2 className="font-serif text-3xl break-words">{title}</h2>{successful && <p>{top.crop}</p>}</div>
+          {successful && <p className="cd-confidence">{t('scan.confidence')} <strong>{confidenceFormat.format(top.confidence)}</strong></p>}
         </div>
-        {guidance && <p className="mt-4 text-sm">{guidance}</p>}
+        {guidance && <div className="mt-4 rounded-xl border border-clay/30 p-4"><h3 className="font-bold">{t('scan.whatNext')}</h3><p className="mt-2">{guidance}</p></div>}
         {!demo && (
           <p className="mt-3 text-xs">{t('scan.backendLatency', { ms: prediction.latency_ms })}</p>
         )}
@@ -154,18 +145,24 @@ export function DiagnosisResult({ demo, imageSrc, prediction, onReset }: Diagnos
               <label htmlFor="correction-note" className="block text-sm">{t('scan.correctionTitle')}</label>
               <textarea id="correction-note" value={note} onChange={(event) => setNote(event.target.value)} required
                 rows={3} className="w-full rounded border border-clay/40 p-2" />
-              <button type="submit" className="rounded-lg bg-forest text-white px-3 py-2 text-sm">
-                {t('scan.submitCorrection')}
+              <button type="submit" disabled={feedbackStatus === 'saving'} className="rounded-lg bg-forest text-white px-3 py-2 text-sm">
+                {t(onSaveCorrection ? 'account.saveNote' : 'scan.submitCorrection')}
               </button>
-              {feedbackStatus !== 'idle' && (
+              {(feedbackStatus === 'saved' || feedbackStatus === 'error') && (
                 <p role="status" className="text-sm">
-                  {t(feedbackStatus === 'saved' ? 'scan.correctionThanks' : 'scan.correctionError')}
+                  {t(feedbackStatus === 'saved' ? (onSaveCorrection ? 'account.saved' : 'scan.correctionThanks') : 'scan.correctionError')}
                 </p>
               )}
             </form>
           )}
         </div>
       )}
+      <div className="cd-actions">
+        <button type="button" onClick={onReset} className="cd-button primary">{t('scan.scanAnother')}</button>
+        {typeof window !== 'undefined' && 'speechSynthesis' in window && (
+          <button type="button" aria-pressed={speaking} onClick={toggleAudio} className="cd-button">{t(speaking ? 'scan.stopReadAloud' : 'scan.readAloud')}</button>
+        )}
+      </div>
     </section>
   );
 }

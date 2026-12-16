@@ -1,23 +1,29 @@
 {
   "nav": {
-    "brand": "AgriSense",
+    "brand": "CropDet",
     "subtitle": "Federated Crop Health",
     "scan": "Scan a Leaf",
     "dashboard": "Dashboard",
-    "heatmap": "Heatmap",
-    "training": "FL Console",
+    "heatmap": "Regional Heatmap",
+    "training": "Training Console",
     "modelHealth": "Model Health",
     "history": "Field History",
-    "about": "Pilot & Evidence",
+    "about": "About",
     "simpleMode": "Simple Mode",
     "standardMode": "Standard Mode",
     "nightField": "Night Field",
-    "dayField": "Day Field"
+    "dayField": "Day Field",
+    "home": "Home",
+    "features": "Features",
+    "help": "Help",
+    "start": "Get Started",
+    "workspace": "Workspace",
+    "menu": "Navigation menu"
   },
   "landing": {
-    "heroTag": "AgriSense",
+    "heroTag": "CropDet",
     "heroTitle": "Crop disease guidance from leaf photos",
-    "heroNarrative": "AgriSense helps farmers check crop leaves and explore regional monitoring tools.",
+    "heroNarrative": "CropDet helps farmers check crop leaves and explore regional monitoring tools.",
     "ctaScan": "Scan a Leaf Now",
     "ctaHowItWorks": "See How It Learns",
     "trySample": "Or try a field specimen:",
@@ -27,7 +33,7 @@
     "problemSectionTag": "The Mountain Reality",
     "problemTitle": "Why early detection breaks down in hill farming",
     "privacyTag": "Zero-Transit Architecture",
-    "privacyTitle": "How AgriSense handles leaf photos",
+    "privacyTitle": "How CropDet handles leaf photos",
     "pilotTag": "Empirical Verification",
     "pilotTitle": "Tested in Uttarakhand orchards and terrace valleys",
     "howFlTag": "Federated training example",
@@ -43,12 +49,12 @@
     "healthy": "Healthy"
   },
   "scan": {
-    "title": "Leaf diagnosis",
-    "subtitle": "Real scans send your selected leaf photo to the AgriSense server for analysis.",
-    "selectCrop": "1. Select Crop Specimen",
+    "title": "Scan Leaf",
+    "subtitle": "Real scans send your selected leaf photo to the CropDet server for analysis.",
+    "selectCrop": "Choose a crop",
     "captureLeaf": "2. Align & Capture Leaf",
-    "useCamera": "Live Camera",
-    "uploadFile": "Upload Photo",
+    "useCamera": "Open Camera",
+    "uploadFile": "Choose File",
     "testSpecimens": "Choose a demo specimen",
     "reticleGuidance": "Center the leaf blade inside the reticle",
     "lightHint": "Good natural daylight",
@@ -67,7 +73,7 @@
     "stopReadAloud": "Stop Audio",
     "scanAnother": "Scan Another Leaf",
     "flagIncorrect": "Flag Discrepancy",
-    "offlineNotice": "You’re offline. Real scans require a connection to the AgriSense server.",
+    "offlineNotice": "You’re offline. Real scans require a connection to the CropDet server.",
     "uncertainNotice": "Low-Confidence Leaf Photo",
     "uncertainBody": "The on-device model cannot diagnose this specimen with >70% certainty. We refuse to guess, avoiding unnecessary chemical expense.",
     "uncertainAction": "Retake photo with cleaner lighting or consult local KVK agronomist.",
@@ -112,11 +118,15 @@
       "invalid_response": "The server returned an unreadable prediction response. Try again later."
     },
     "liveViewUnavailable": "Live data is not available for this view yet.",
-    "viewDemo": "View demo examples"
+    "viewDemo": "View demo examples",
+    "drop": "Drop a photo here or choose a file",
+    "dropNote": "JPEG, PNG or WebP",
+    "tip": "For best results, use a clear, well-lit photo of one leaf.",
+    "whatNext": "What to do next"
   },
   "dashboard": {
-    "title": "Regional Agronomy & Cluster Dashboard",
-    "subtitle": "Real-time surveillance across 5 hill federated nodes in Uttarakhand. Privacy-preserving disease telemetry.",
+    "title": "Farm dashboard",
+    "subtitle": "A look at crop health across the example farms.",
     "clusterPilots": "Uttarakhand Pilot Belt • 5 Active Nodes",
     "activeNodes": "Active Farm Nodes",
     "totalScans": "Total On-Device Scans",
@@ -137,8 +147,8 @@
     "pendingReview": "Pending Field Review"
   },
   "heatmap": {
-    "title": "Regional Disease Heatmap & Spore Telemetry",
-    "subtitle": "Epidemiological surveillance across Uttarakhand hill valleys with 2.5 km privacy fuzzing.",
+    "title": "Regional Heatmap",
+    "subtitle": "Track sample disease patterns across regions and over time.",
     "hotspots": "Active Disease Hotspots",
     "allCrops": "All Crops",
     "allDiseases": "All Pathologies",
@@ -154,8 +164,8 @@
     "privacyBadge": "Privacy Protection: Coordinates fuzzed by 2.5 km. Smallholder plot boundaries are never disclosed."
   },
   "flConsole": {
-    "title": "Federated Learning Cluster Console",
-    "subtitle": "Flower (flwr) aggregation orchestrator across 5 heterogeneous Uttarakhand farm nodes.",
+    "title": "Training Console",
+    "subtitle": "Follow a federated training round across the sample farm nodes.",
     "currentRound": "Active Aggregation Round",
     "triggerRound": "Trigger Training Round",
     "aggregating": "Aggregating Weight Vectors...",
@@ -173,8 +183,8 @@
     "ready": "Idle / Ready for Round"
   },
   "modelHealth": {
-    "title": "Model Health & Empirical Validation",
-    "subtitle": "Rigorous verification on held-out PlantVillage and PlantDoc field imagery. Zero synthetic placeholders.",
+    "title": "Model Health",
+    "subtitle": "Explore sample benchmarks, calibration and per-class performance.",
     "plantVillageAcc": "Held-Out PlantVillage Accuracy",
     "plantDocAcc": "PlantDoc Field Test Accuracy",
     "latencyP95": "On-Device Latency (p95)",
@@ -190,8 +200,8 @@
     "quantization": "TFLite Int8 Quantization: 3.1 MB model size (89% compression vs 28.4 MB FP32)"
   },
   "history": {
-    "title": "Field History & Treatment Journal",
-    "subtitle": "Track leaf diagnoses, treatment response, and recovery timelines across your terrace plots.",
+    "title": "Field History",
+    "subtitle": "Explore sample scans and crop health trends by plot.",
     "plotFilter": "Filter by Field Plot",
     "allPlots": "All Terrace Plots",
     "beforeAfterTitle": "Treatment Response: Before & After 7 Days",
@@ -205,8 +215,8 @@
     "scansCount": "Logged Terrace Inferences"
   },
   "about": {
-    "title": "About AgriSense",
-    "subtitle": "AgriSense brings together crop image analysis and agricultural monitoring.",
+    "title": "About CropDet",
+    "subtitle": "CropDet brings together crop image analysis and agricultural monitoring.",
     "claimsMatrixTitle": "Claims & Evidence Traceability Matrix",
     "claimsMatrixSubtitle": "Every figure, accuracy threshold, and latency benchmark traced directly to verifiable codebase artifacts",
     "claimHeader": "Claim / Specification",
@@ -230,5 +240,91 @@
     "callAgronomistDesc": "Free helpline assistance from Mukteshwar & Chamoli Krishi Vigyan Kendra",
     "emergencyHelpline": "KVK Toll-Free Helpline: 1800-180-1551",
     "returnToStandard": "Switch to Standard Mode"
+  },
+  "home": {
+    "eyebrow": "AI-powered plant health",
+    "title1": "Healthy Crops.",
+    "title2": "Brighter Futures.",
+    "description": "CropDet helps farmers check for signs of disease in leaf photos, so you can decide what your crops need next.",
+    "scan": "Start Scanning",
+    "learn": "Learn More",
+    "example": "Early Blight",
+    "leafAlt": "Sunlit crop leaf with scattered brown spots",
+    "farmAlt": "Farmer walking through crop rows at sunset",
+    "detection": "AI-powered detection",
+    "detectionNote": "Check a leaf photo",
+    "health": "Crop health",
+    "healthNote": "Explore field trends",
+    "friendly": "Farmer friendly",
+    "friendlyNote": "Simple tools in two languages",
+    "privacy": "Privacy",
+    "privacyNote": "See how photos are used",
+    "approach": "Technology + Agriculture for a Healthier Tomorrow",
+    "approachText": "Explore how leaf photos, crop disease models and federated learning can help farmers make informed decisions in the field.",
+    "approachLink": "Our approach",
+    "demoGate": "Explore this screen with clearly labeled example data."
+  },
+  "account": {
+    "loading": "Opening your workspace…",
+    "notebook": "Field notebook",
+    "shortNotebook": "Notebook",
+    "photoCaption": "Keep your observations and leaf scans together, season after season.",
+    "join": "Create account",
+    "welcome": "Welcome back",
+    "login": "Log in",
+    "logout": "Log out",
+    "joinIntro": "Choose how you work with crops to start your personal notebook.",
+    "loginIntro": "Sign in to open your field notebook.",
+    "name": "Your name",
+    "email": "Email address",
+    "password": "Password",
+    "passwordHint": "Use at least 12 characters.",
+    "roleLabel": "I work as a",
+    "optional": "(optional)",
+    "roles": {
+      "farmer": "Farmer",
+      "agronomist": "Agronomist",
+      "researcher": "Researcher"
+    },
+    "focus": {
+      "farmer": "Farm or plot name",
+      "agronomist": "Practice or organization",
+      "researcher": "Research focus"
+    },
+    "already": "Already have an account?",
+    "new": "New to CropDet?",
+    "profile": "Your profile",
+    "noteLabel": "Field observation",
+    "placeholders": {
+      "farmer": "What did you notice in your field today?",
+      "agronomist": "Record an observation from a crop visit…",
+      "researcher": "Record a sample observation or research question…"
+    },
+    "saveNote": "Save to notebook",
+    "saved": "Saved to your notebook",
+    "saveScan": "Save scan summary",
+    "entries": "Your entries",
+    "refresh": "Refresh",
+    "empty": "Your notebook is ready. Add a field observation above, or save a summary from a leaf scan.",
+    "kinds": {
+      "real_scan": "Real scan",
+      "demo_scan": "Demo scan",
+      "note": "Field note",
+      "correction": "Scan correction"
+    },
+    "errors": {
+      "invalid_credentials": "Check your phone number or email and password.",
+      "offline": "The account service could not complete this request. Please try again.",
+      "email_unavailable": "This number is already registered. Log in instead.",
+      "invalid_form": "Check the fields and try again.",
+      "try_later": "Too many attempts. Please try again in a minute.",
+      "account_changed": "Your signed-in account changed. Reopen your notebook.",
+      "signed_out": "Your session has ended. Log in again.",
+      "request_rejected": "Refresh this page and try again.",
+      "entry_conflict": "That entry has already been saved with different text.",
+      "mismatch": "The passwords do not match.",
+      "invalid_code": "Incorrect or expired code. Request another code if needed.",
+      "sms_unavailable": "SMS verification is unavailable. Try again after the service is configured."
+    }
   }
 }

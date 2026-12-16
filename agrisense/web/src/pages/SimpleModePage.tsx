@@ -16,7 +16,7 @@ import { Stamp } from '../components/common/Stamp';
 import { SAMPLE_SPECIMENS } from '../mocks/sampleLeaves';
 import { DISEASE_DATABASE } from '../mocks/diseaseKnowledge';
 
-export const SimpleModePage: React.FC<{ onLeaveSimpleMode?: () => void }> = ({ onLeaveSimpleMode }) => {
+export const SimpleModePage: React.FC = () => {
   const [mode] = useDataMode();
   const demo = mode === 'demo';
   const { t, i18n } = useTranslation();
@@ -70,90 +70,17 @@ export const SimpleModePage: React.FC<{ onLeaveSimpleMode?: () => void }> = ({ o
   };
 
   return (
-    <main className="min-h-screen bg-paper dark:bg-soil text-soil dark:text-paper pb-24 px-4 sm:px-6 pt-6">
-      <div className="max-w-3xl mx-auto space-y-6">
-        {/* Simple Mode Header */}
-        <div className="flex justify-between items-center bg-paper dark:bg-soil/60 border-2 border-forest dark:border-moss rounded-2xl p-4 shadow-sm">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-forest dark:bg-moss animate-pulse" />
-              <span className="font-mono text-xs font-bold text-forest dark:text-moss uppercase">
-                {t('simple.tagline', 'Kisan Sahayak • Audio Guidance')}
-              </span>
-            </div>
-            <h1 className="font-serif text-2xl sm:text-3xl font-extrabold mt-0.5">
-              {t('simple.title', 'Simple Farmer Portal')}
-            </h1>
-          </div>
-
-          <Link
-            to="/scan"
-            onClick={onLeaveSimpleMode}
-            className="px-4 py-2 rounded-xl bg-forest/10 hover:bg-forest/20 text-forest dark:text-moss font-serif text-xs font-bold border border-forest/30 transition-colors"
-          >
-            {t('simple.returnToStandard', 'Switch to Standard Mode')}
-          </Link>
-        </div>
-
-        {/* 3 GIANT TOUCH ACTION CARDS */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {/* Card 1: Check Leaf */}
-          <Link
-            to="/scan"
-            onClick={onLeaveSimpleMode}
-            className="p-6 rounded-3xl bg-paper dark:bg-soil/40 border-4 border-forest dark:border-moss hover:bg-forest/5 flex flex-col justify-between min-h-[160px] shadow-md transition-transform hover:scale-[1.02] active:scale-95"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-forest dark:bg-moss text-paper flex items-center justify-center mb-3">
-              <CameraShutterIcon size={32} />
-            </div>
-            <div>
-              <h2 className="font-serif text-xl sm:text-2xl font-bold leading-tight">
-                {t('simple.scanLeaf', 'Check Leaf Photo')}
-              </h2>
-              <p className="text-xs font-sans text-clay mt-1">
-                {t('simple.scanLeafDesc', 'Take photo or pick leaf for 3-second diagnosis')}
-              </p>
-            </div>
-          </Link>
-
-          {demo && (
-            <button
-              type="button"
-              onClick={() => setIsAlertModalOpen(true)}
-              className="p-6 rounded-3xl bg-paper dark:bg-soil/40 border-4 border-terracotta hover:bg-terracotta/5 flex flex-col justify-between min-h-[160px] shadow-md transition-transform hover:scale-[1.02] active:scale-95 text-left cursor-pointer"
-            >
-              <div className="w-14 h-14 rounded-2xl bg-terracotta text-paper flex items-center justify-center mb-3">
-                <SpeakerVoiceIcon size={32} />
-              </div>
-              <div>
-                <h2 className="font-serif text-xl sm:text-2xl font-bold leading-tight">
-                  {t('simple.listenAlerts', 'Listen to Valley Alerts')}
-                </h2>
-                <p className="text-xs font-sans text-clay mt-1">
-                  {t('simple.listenAlertsDesc', 'Audio alerts on outbreaks in nearby valleys')}
-                </p>
-              </div>
-            </button>
-          )}
-
-          {/* Card 3: Call KVK Agronomist */}
-          <button
-            type="button"
-            onClick={() => setIsKvkModalOpen(true)}
-            className="p-6 rounded-3xl bg-paper dark:bg-soil/40 border-4 border-marigold hover:bg-marigold/5 flex flex-col justify-between min-h-[160px] shadow-md transition-transform hover:scale-[1.02] active:scale-95 text-left cursor-pointer"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-marigold text-soil flex items-center justify-center mb-3">
-              <TerraceHillIcon size={32} />
-            </div>
-            <div>
-              <h2 className="font-serif text-xl sm:text-2xl font-bold leading-tight">
-                {t('simple.callAgronomist', 'Call KVK Agronomist')}
-              </h2>
-              <p className="text-xs font-sans text-clay mt-1">
-                {t('simple.callAgronomistDesc', 'Free helpline assistance from Mukteshwar KVK')}
-              </p>
-            </div>
-          </button>
+    <main className="cd-simple">
+      <div className="space-y-6">
+        <header className="cd-simple-heading">
+          <div><h1 className="cd-page-title">{isHi ? 'स्वागत है, किसान साथी' : 'Welcome, Farmer'}</h1>
+          <p className="cd-scan-tip">{isHi ? 'फ़सल की देखभाल के लिए सरल साधन।' : 'Simple tools for a healthier tomorrow.'}</p></div>
+          <Link to="/">{t('nav.standardMode')}</Link>
+        </header>
+        <div className="cd-simple-actions">
+          <Link to="/scan"><CameraShutterIcon /><span><strong>{t('simple.scanLeaf')}</strong><small>{isHi ? 'पत्ती की फ़ोटो लें या अपलोड करें।' : 'Take or upload a photo to check your crop.'}</small></span></Link>
+          <button type="button" onClick={() => setIsKvkModalOpen(true)}><TerraceHillIcon/><span><strong>{isHi ? 'कृषि हेल्पलाइन' : 'Agricultural Helpline'}</strong><small>{isHi ? 'कृषि सहायता की संपर्क जानकारी देखें।' : 'Find contact information for agricultural support.'}</small></span></button>
+          {demo && <button type="button" onClick={() => setIsAlertModalOpen(true)}><SpeakerVoiceIcon/><span><strong>{isHi ? 'नमूना सूचनाएँ सुनें' : 'Listen to sample alerts'}</strong><small>{t('scan.demoExample')}</small></span></button>}
         </div>
 
         {demo && (
