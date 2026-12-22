@@ -271,7 +271,7 @@ def class_key(lab):
     return canonical([lab.crop_scope, lab.species, lab.leaf, lab.health, sorted(lab.diseases)])
 
 
-def prepare(tables, seed, holdout_sites):
+def prepare(tables, seed, holdout_sites, *, group_sites=False):
     report = audit(tables)
     if report["issues"]:
         raise ValueError("\n".join(report["issues"]))
@@ -285,6 +285,8 @@ def prepare(tables, seed, holdout_sites):
     owners = {}
     for i, c in enumerate(captures):
         keys = [("plant", p) for p in c.plant_ids]
+        if group_sites:
+            keys.append(("site", c.site_id))
         keys.extend((f, getattr(c, f)) for f in ("capture_session_id", "source_asset_id", "duplicate_family_id"))
         for key in keys:
             groups.join(i, owners.setdefault(key, i))
@@ -340,7 +342,7 @@ def prepare(tables, seed, holdout_sites):
         distribution[split][strata[i]] += 1
     counts = check_split(map(canonical, rows))
     group_counts = Counter(partitions[g[0]] for g in groups.groups())
-    return {"rule": RULE, "seed": seed, "external_sites": sorted(holdout_sites), "counts": counts,
+    return {"rule": RULE + ("-whole-sites" if group_sites else ""), "seed": seed, "external_sites": sorted(holdout_sites), "counts": counts,
             "group_counts": group_counts,
             "distribution": distribution, "manifest_sha256": digest(rows), "records": rows,
             "inputs_sha256": digest({k: sorted(canonical(x.model_dump(mode="json")) for x in v)

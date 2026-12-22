@@ -1,0 +1,82 @@
+{
+  "Apple___Black_rot": {
+    "symptoms_en": "Look for round spots with tan centers and darker purple rims.",
+    "symptoms_hi": "गोल धब्बों के बीच हल्का भूरा रंग और किनारों पर गहरा बैंगनी घेरा देखें।",
+    "source": "https://apps.extension.umn.edu/garden/diagnose/plant/fruit/apple/leavesspots.html"
+  },
+  "Apple___Cedar_apple_rust": {
+    "symptoms_en": "Yellow spots on the upper leaf can turn orange with a reddish edge.",
+    "symptoms_hi": "पत्ती की ऊपरी सतह पर पीले धब्बे नारंगी हो सकते हैं और उनके किनारे लाल दिख सकते हैं।",
+    "source": "https://apps.extension.umn.edu/garden/diagnose/plant/fruit/apple/leavesspots.html"
+  },
+  "Cherry_(including_sour)___Powdery_mildew": {
+    "symptoms_en": "Check young leaves for patches of white powdery growth, especially underneath.",
+    "symptoms_hi": "नई पत्तियों पर, खासकर नीचे की तरफ, सफेद चूर्ण जैसी परत देखें।",
+    "source": "https://treefruit.wsu.edu/disease-management/cherry-powdery-mildew/"
+  },
+  "Grape___Black_rot": {
+    "symptoms_en": "Look for round reddish-brown spots on the upper side of the leaf.",
+    "symptoms_hi": "पत्ती की ऊपरी सतह पर गोल, लाल-भूरे धब्बे देखें।",
+    "source": "https://extension.psu.edu/grape-disease-black-rot"
+  },
+  "Grape___Esca_(Black_Measles)": {
+    "symptoms_en": "Stripes between leaf veins can be red or yellow, depending on the variety, and can dry to brown.",
+    "symptoms_hi": "किस्म के अनुसार पत्ती की नसों के बीच लाल या पीली धारियाँ बन सकती हैं जो सूखकर भूरी हो जाती हैं।",
+    "source": "https://ipm.ucanr.edu/agriculture/grape/esca-black-measles/"
+  },
+  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+    "symptoms_en": "Brown spots can have yellow halos or purple borders. Their outlines may be irregular.",
+    "symptoms_hi": "भूरे धब्बों के चारों ओर पीला घेरा या बैंगनी किनारा हो सकता है। आकार अनियमित हो सकता है।",
+    "source": "https://www.canr.msu.edu/grapes/uploads/files/GrapeGuide-PDF-final2020.pdf#page=85"
+  },
+  "Orange___Haunglongbing_(Citrus_greening)": {
+    "symptoms_en": "Look for an uneven patchwork of yellow and green across the leaf blade.",
+    "symptoms_hi": "पत्ती पर असमान रूप से फैले पीले और हरे चकत्ते देखें।",
+    "source": "https://www.aphis.usda.gov/sites/default/files/HP-PestCards-CG.pdf"
+  },
+  "Peach___Bacterial_spot": {
+    "symptoms_en": "Check around the midrib and leaf tip for spots whose centers fall out, leaving small holes.",
+    "symptoms_hi": "बीच की नस और पत्ती की नोक के पास धब्बे देखें। उनका बीच का भाग झड़कर छोटे छेद छोड़ सकता है।",
+    "source": "https://cropipm.omafra.gov.on.ca/en-ca/crops/peaches-and-nectarines/diseases/afa8beb9-8f92-4315-aac7-8366477c1245"
+  },
+  "Pepper,_bell___Bacterial_spot": {
+    "symptoms_en": "Small angular spots may be easiest to see on the underside. Larger patches can look greasy.",
+    "symptoms_hi": "पत्ती के नीचे छोटे कोणीय धब्बे देखें। बड़े धब्बे चिकने दिखाई दे सकते हैं।",
+    "source": "https://ipm.ucanr.edu/agriculture/peppers/bacterial-spot/"
+  },
+  "Strawberry___Leaf_scorch": {
+    "symptoms_en": "Look for scattered purple spots. The centers stay dark as the affected areas spread.",
+    "symptoms_hi": "बिखरे हुए बैंगनी धब्बे देखें। धब्बे फैलने पर भी उनका बीच का भाग गहरा रहता है।",
+    "source": "https://diagnosis.ces.ncsu.edu/strawberry/disorder/detail/leaf-scorch"
+  },
+  "Tomato___Bacterial_spot": {
+    "symptoms_en": "Look for small dark spots that look water-soaked; some may have yellow halos.",
+    "symptoms_hi": "पानी से भीगे जैसे छोटे गहरे धब्बे देखें। कुछ के चारों ओर पीला घेरा हो सकता है।",
+    "source": "https://ipm.cahnr.uconn.edu/tomato-septoria/"
+  },
+  "Tomato___Leaf_Mold": {
+    "symptoms_en": "Turn a leaf over. A yellow patch on top may line up with olive-brown velvety growth underneath.",
+    "symptoms_hi": "पत्ती पलटकर देखें। ऊपर के पीले धब्बे के ठीक नीचे जैतूनी-भूरे रंग की मखमली परत हो सकती है।",
+    "source": "https://ipm.cahnr.uconn.edu/tomato-leaf-mold/"
+  },
+  "Tomato___Septoria_leaf_spot": {
+    "symptoms_en": "On older, lower leaves, check for small round spots with pale centers and dark rims.",
+    "symptoms_hi": "नीचे की पुरानी पत्तियों पर हल्के केंद्र और गहरे किनारों वाले छोटे गोल धब्बे देखें।",
+    "source": "https://ipm.cahnr.uconn.edu/tomato-septoria/"
+  },
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+    "symptoms_en": "Look for many tiny pale specks rather than large spots. Heavy damage can turn a leaf bronze.",
+    "symptoms_hi": "पत्ती पर बहुत सारे महीन हल्के बिंदु देखें। अधिक नुकसान होने पर पत्ती तांबई हो सकती है।",
+    "source": "https://ipm.cahnr.uconn.edu/tomato-spider-mites/"
+  },
+  "Tomato___Target_Spot": {
+    "symptoms_en": "Check mature leaves for brown spots; larger spots may show rings within them.",
+    "symptoms_hi": "पुरानी पत्तियों पर भूरे धब्बे देखें। बड़े धब्बों के भीतर गोल छल्ले दिख सकते हैं।",
+    "source": "https://ask.ifas.ufl.edu/publication/pp351"
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+    "symptoms_en": "Young leaves can turn yellow and curl upward. Check whether the plant also looks stunted.",
+    "symptoms_hi": "नई पत्तियाँ पीली पड़कर ऊपर की ओर मुड़ सकती हैं। पौधे की बढ़वार भी जाँचें।",
+    "source": "https://www.vegetables.cornell.edu/pest-management/keys-for-identifying-vegetable-diseases/tomato-diagnostic-key/symptoms-on-leaves/virus-symptoms/"
+  }
+}

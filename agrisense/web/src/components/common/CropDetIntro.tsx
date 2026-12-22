@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { useTranslation } from 'react-i18next';
 
 const flight = 'M -130 85 C 55 -30 145 455 353 361 S 523 238 500 300';
 const ease = [0.33, 0, 0.27, 1] as const;
@@ -8,7 +7,6 @@ const flightTime = 2.45;
 
 export function CropDetIntro({ onFinish }: { onFinish: () => void }) {
   const reduced = useReducedMotion();
-  const { i18n } = useTranslation();
   useEffect(() => {
     const timer = window.setTimeout(onFinish, reduced ? 0 : 5130);
     const skip = (event: KeyboardEvent) => { if (event.key === 'Escape') onFinish(); };
@@ -45,6 +43,5 @@ export function CropDetIntro({ onFinish }: { onFinish: () => void }) {
             transition={{delay:3.8+i*.014,duration:1,ease:'easeOut'}}/>;
         })}</g>
     </svg>}
-    <button className="cinema-skip" onClick={onFinish}>{i18n.language === 'hi' ? 'आगे बढ़ें' : 'Skip intro'} →</button>
   </div>;
 }

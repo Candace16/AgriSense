@@ -367,3 +367,27 @@ def test_geotagged_non_actionable_paths(class_id, score, crop, expected, synthet
         assert [(r["class_id"], r["confidence"]) for r in result["top_3"]] == [
             (PLANT_VILLAGE_CLASSES[i], scores[0, i]) for i in indices
         ]
+
+def test_disagreeing_leaf_views_request_retake(synthetic, monkeypatch):
+    monkeypatch.setattr(inference_engine, "_support", load_class_support(DEFAULT_RELEASE))
+    outputs = iter([prediction("Apple___Apple_scab", 0.95), prediction("Tomato___Early_blight", 0.95)])
+    monkeypatch.setattr(inference_engine, "_model", lambda batch, training: next(outputs))
+    result = post(TestClient(app), synthetic).json()
+    assert result["status"] == "uncertain_retake"
+    assert result["typical_symptoms"] is None and result["treatment"] is None
+
+
+def test_confident_disease_includes_reference_symptoms(synthetic, install_stub):
+    from agrisense.api.services.knowledge import knowledge_service
+    install_stub(prediction("Apple___Apple_scab", 0.95))
+    result = post(TestClient(app), synthetic).json()
+    assert result["status"] == "success"
+    assert result["typical_symptoms"] == knowledge_service.typical_symptoms("Apple___Apple_scab", "en")
+    assert result["typical_symptoms"]
+
+def test_reference_symptoms_cover_supported_diseases():
+    from agrisense.api.services.knowledge import knowledge_service
+    for label, support in load_class_support(DEFAULT_RELEASE).items():
+        if support.verified and not label.endswith("___healthy"):
+            for language in ("en", "hi"):
+                assert knowledge_service.typical_symptoms(label, language), (label, language)

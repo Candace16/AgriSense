@@ -162,6 +162,8 @@ class AgriSenseInferenceEngine:
 
         def response(status, message, ranked=(), treatment=None):
             return PredictionResponse(
+                typical_symptoms=knowledge_service.typical_symptoms(ranked[0].class_id, lang)
+                if status == InferenceStatus.SUCCESS and ranked and not ranked[0].class_id.endswith("___healthy") else None,
                 prediction_id=prediction_id, status=status, guidance_message=message,
                 top_prediction=ranked[0] if ranked else None, top_3=list(ranked),
                 is_confident=status == InferenceStatus.SUCCESS,
@@ -205,6 +207,11 @@ class AgriSenseInferenceEngine:
         try:
             output = self._run_raw_inference(img_batch)
             decision, candidates = decide_prediction(output, self._support, canonical_crop)
+            if decision == InferenceStatus.SUCCESS:
+                mirrored = self._run_raw_inference(np.flip(img_batch, axis=2))
+                confirmation, second_view = decide_prediction(mirrored, self._support, canonical_crop)
+                if confirmation != InferenceStatus.SUCCESS or second_view[0][0] != candidates[0][0]:
+                    decision = InferenceStatus.UNCERTAIN_RETAKE
         except Exception as error:
             logger.warning("Keras inference rejected (%s): %s", type(error).__name__, error)
             return response(InferenceStatus.MODEL_UNAVAILABLE, unavailable)

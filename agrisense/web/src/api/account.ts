@@ -14,11 +14,18 @@ export async function accountRequest<T>(path: string, body?: object, owner?: str
   const headers: Record<string, string> = {};
   if (owner) headers['X-CropDet-Account'] = owner;
   if (body) Object.assign(headers, { 'Content-Type': 'application/json', 'X-CropDet-Request': '1' });
-  const response = await fetch(API_BASE_URL + '/api/v1/account/' + path, {
-    credentials: 'include', cache: 'no-store', headers,
-    method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(15000),
-  });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  let response: Response;
+  try {
+    response = await fetch(API_BASE_URL + '/api/v1/account/' + path, {
+      credentials: 'include', cache: 'no-store', headers,
+      method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined,
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timeout);
+  }
   if (!response.ok) {
     const data = await response.json().catch(() => null);
     if ((response.status === 401 && owner) || data?.detail === 'account_changed') {

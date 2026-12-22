@@ -48,6 +48,7 @@ class InferenceStatus(str, Enum):
 
 
 class PredictionResponse(BaseModel):
+    typical_symptoms: Optional[str] = None
     prediction_id: str
     status: InferenceStatus
     top_prediction: Optional[PredictionClassResult] = None

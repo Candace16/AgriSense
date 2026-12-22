@@ -15,9 +15,12 @@ export function AccountSession({ children }: { children: ReactNode }) {
       const user = await accountRequest<User>('me');
       if (current === generation.current) setState({ user, status:'ready' });
     } catch (e) {
-      if (current === generation.current) setState({
-        user: null, status: e instanceof AccountError && e.status === 401 ? 'ready' : 'offline',
-      });
+      if (current !== generation.current) return;
+      if (e instanceof AccountError && e.status === 401) {
+        setState({ user: null, status: 'ready' });
+      } else {
+        setState(previous => ({ user: previous.user, status: 'offline' }));
+      }
     }
   }, []);
   useEffect(() => {

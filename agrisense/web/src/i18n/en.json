@@ -1,4 +1,59 @@
 {
+  "journeyMessage": "Every healthy crop starts with early detection.",
+  "story": {
+    "photo": "Morning in the field.",
+    "scan": "Bring the leaf into focus.",
+    "result": "Look a little closer.",
+    "history": "Back to the field notebook.",
+    "next": "Next chapter",
+    "replay": "Replay the story",
+    "mapPurpose": "Use this map to revisit places where CropDet suggested disease in your own leaf scans. Orange circles group nearby detections. The number is the scan count; tap a circle for recent results.",
+    "mapped": "Mapped disease scans",
+    "unlocated": "Disease scans saved without location:",
+    "showDetections": "Show all detections"
+  },
+  "field": {
+    "location": "Field location",
+    "consent": "Use your current location to center the heatmap and tag new scans this session. You can remove it before any scan.",
+    "later": "Continue without location",
+    "game": "Terrace Irrigation",
+    "play": "Play",
+    "rules": "Turn the channels to carry water from the arrow at the upper left to the wheat at the lower right. Tap a tile for a quarter turn.",
+    "moves": "Turns",
+    "water": "Channels filled",
+    "won": "Water reached the wheat. Your terrace is irrigated!",
+    "new": "New terrace",
+    "turn": "Rotate channel"
+  },
+  "records": {
+    "guide": "How to use CropDet",
+    "photoTitle": "Choose one leaf",
+    "photoGuide": "Use a clear, well-lit photo of one leaf. Fill the frame and keep the visible damage in focus.",
+    "scanTitle": "Start a scan",
+    "scanGuide": "Open Scan a Leaf, select the crop if known, then take a photo or choose one from your phone. Add location first if you want to map this scan.",
+    "resultTitle": "Read the result",
+    "resultGuide": "Compare the suggested disease and typical symptoms with your plant. If the model asks for another photo, retake it in better light.",
+    "historyTitle": "Find your records",
+    "historyGuide": "Completed results are saved to your field history and notebook. Your dashboard counts recorded scans. The map groups disease results that include a location.",
+    "addLocation": "Include my current location",
+    "removeLocation": "Remove location",
+    "locating": "Getting location…",
+    "locationError": "Location unavailable. You can still scan.",
+    "total": "Recorded scans",
+    "healthy": "Healthy results",
+    "disease": "Disease results",
+    "recent": "Recent scans",
+    "empty": "No scans recorded yet.",
+    "noLocations": "No mapped disease results yet. Include your location before scanning to add eligible results here.",
+    "mapCaption": "Numbers show your disease detections grouped by nearby locations.",
+    "status": "Model status",
+    "ready": "Ready for scanning",
+    "release": "Loaded release",
+    "latency": "Average processing time for your recorded scans",
+    "round": "Round",
+    "nodes": "Participating nodes",
+    "noRounds": "No completed training rounds have been recorded."
+  },
   "nav": {
     "brand": "CropDet",
     "subtitle": "Federated Crop Health",
@@ -122,6 +177,7 @@
     "drop": "Drop a photo here or choose a file",
     "dropNote": "JPEG, PNG or WebP",
     "tip": "For best results, use a clear, well-lit photo of one leaf.",
+    "typicalSymptoms": "Typical symptoms to compare with your leaf",
     "whatNext": "What to do next"
   },
   "dashboard": {
@@ -324,7 +380,30 @@
       "entry_conflict": "That entry has already been saved with different text.",
       "mismatch": "The passwords do not match.",
       "invalid_code": "Incorrect or expired code. Request another code if needed.",
+      "mail_unavailable": "Email delivery is unavailable. Please try again later.",
       "sms_unavailable": "SMS verification is unavailable. Try again after the service is configured."
     }
+  },
+  "atlas": {
+    "india": "All India",
+    "subtitle": "Select a region to explore recorded crop disease detections and related news coverage.",
+    "region": "Region",
+    "retry": "Retry map",
+    "loading": "Loading…",
+    "recorded": "Detections",
+    "mention": "Place mentioned in news",
+    "reports": "Recent observations",
+    "reportsError": "Some records could not be refreshed.",
+    "own": "Your scan",
+    "regional": "Regional observation",
+    "emptyReports": "No mapped disease observations in the last 90 days.",
+    "window": "Past 90 days",
+    "headlines": "Matched headlines",
+    "trends": "Weekly counts · last four weeks",
+    "news": "Regional news search",
+    "stale": "Showing previously fetched coverage.",
+    "newsError": "News feed unavailable.",
+    "emptyNews": "No matching crop disease headlines for this region.",
+    "checked": "News checked"
   }
 }

@@ -20,7 +20,8 @@ export function AccessPage({ register = false, reset = false }: { register?: boo
   const [role, setRole] = useState<Role>('farmer');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [sent, setSent] = useState(false);
   const [complete, setComplete] = useState(false);
   const verify = register || reset;
@@ -30,45 +31,46 @@ export function AccessPage({ register = false, reset = false }: { register?: boo
     event.preventDefault();
     if (busy) return;
     const data = new FormData(event.currentTarget);
+    const identifier = String(data.get('email') || '').trim();
     const password = data.get('password');
     if (verify && password !== data.get('confirm')) { setError('mismatch'); return; }
     setError(''); setBusy(true);
     try {
       if (verify && !sent) {
-        await accountRequest('send-code', {phone}); setSent(true); return;
+        await accountRequest('send-code', {email:identifier, purpose: reset ? 'reset' : 'register'});
+        setEmail(identifier); setSent(true); return;
       }
       if (reset) {
-        await accountRequest('reset-password', { phone, password, code:data.get('code') }); setComplete(true); return;
+        await accountRequest('reset-password', { email:identifier, password, code:data.get('code') }); setComplete(true); return;
       }
       const profile = await accountRequest<User>(register ? 'register' : 'login', register
-        ? {phone,password,code:data.get('code'),role,name:data.get('name'),focus:data.get('focus')}
-        : {email:phone,password});
+        ? {email:identifier,password,code:data.get('code'),role,name:data.get('name'),focus:data.get('focus')}
+        : {email:identifier,password});
       change(profile);
     } catch (e) { setError(e instanceof AccountError ? e.message : 'offline'); }
     finally { setBusy(false); }
   }
   return <main className="cinema-access"><section className="cinema-card">
     <header><span className="cd-brand"><img src="/images/story-emblem.webp" alt=""/>CropDet</span>
-      <select aria-label={label('Language','भाषा')} value={hi ? 'hi' : 'en'} onChange={e => {
-        const lang=e.target.value; void i18n.changeLanguage(lang); localStorage.setItem('agrisense_lang',lang); document.documentElement.lang=lang;
-      }}><option value="en">English</option><option value="hi">हिन्दी</option></select></header>
+    </header>
     <p>{label('Grow Healthier. Detect Smarter.','स्वस्थ फ़सलें उगाएँ। रोग पहचानें।')}</p>
     <nav><Link aria-current={!verify ? 'page' : undefined} to="/login">{t('account.login')}</Link><Link aria-current={register ? 'page' : undefined} to="/register">{t('account.join')}</Link></nav>
-    <h1>{sent ? label('Verify your number','अपना नंबर सत्यापित करें') : reset ? label('Reset password','पासवर्ड बदलें') : register ? t('account.join') : t('account.welcome')}</h1>
+    <h1>{sent ? label('Verify your email','अपना ईमेल सत्यापित करें') : reset ? label('Reset password','पासवर्ड बदलें') : register ? t('account.join') : t('account.welcome')}</h1>
     <form onSubmit={submit} className="cd-access-form">
       <div hidden={sent} className="cinema-fields">
         {register && <label>{t('account.name')}<input name="name" autoComplete="name" required maxLength={80}/></label>}
-        <label>{verify ? label('Phone number with country code','देश कोड सहित फ़ोन नंबर') : label('Phone number or existing email','फ़ोन नंबर या मौजूदा ईमेल')}
-          <input type={verify ? 'tel' : 'text'} autoComplete={verify ? 'tel' : 'username'} value={phone} onChange={e=>setPhone(e.target.value)} required pattern={verify ? '[+][1-9][0-9]{7,14}' : undefined} placeholder={verify ? '+919876543210' : undefined}/></label>
-        <label>{t('account.password')}<input type="password" name="password" required minLength={verify ? 12 : 1} maxLength={256} autoComplete={verify ? 'new-password':'current-password'}/>{verify && <small>{t('account.passwordHint')}</small>}</label>
+        <label>{verify ? t('account.email') : label('Email or existing phone login','ईमेल या मौजूदा फ़ोन लॉगिन')}
+          <input name="email" autoCapitalize="none" spellCheck={false} type={verify ? 'email' : 'text'} autoComplete={verify ? 'email' : 'username'} value={email} onChange={e=>setEmail(e.target.value)} required maxLength={254}/></label>
+        <label>{t('account.password')}<input type={showPassword ? 'text' : 'password'} name="password" required minLength={verify ? 12 : 1} maxLength={256} autoComplete={verify ? 'new-password':'current-password'}/>{verify && <small>{t('account.passwordHint')}</small>}</label>
+        <button type="button" className="justify-self-start text-sm underline" aria-pressed={showPassword} onClick={() => setShowPassword(!showPassword)}>{showPassword ? label('Hide password','पासवर्ड छिपाएँ') : label('Show password','पासवर्ड दिखाएँ')}</button>
         {verify && <label>{label('Confirm password','पासवर्ड की पुष्टि करें')}<input type="password" name="confirm" required autoComplete="new-password"/></label>}
         {register && <><label>{t('account.roleLabel')}<select value={role} onChange={e=>setRole(e.target.value as Role)}>{roles.map(([value])=><option key={value} value={value}>{t('account.roles.'+value)}</option>)}</select></label>
         <label>{t('account.focus.'+role)} <small>{t('account.optional')}</small><input key={role} name="focus" maxLength={120}/></label></>}
       </div>
-      {sent && <div className="cinema-fields"><p>{label('Enter the SMS code sent to','इस नंबर पर भेजा गया कोड दर्ज करें')} {phone}</p><label>{label('Verification code','सत्यापन कोड')}<input name="code" autoFocus required inputMode="numeric" pattern="[0-9]{4,10}" autoComplete="one-time-code"/></label><button type="button" onClick={()=>{setSent(false);setError('');}}>{label('Change number or resend','नंबर बदलें या फिर भेजें')}</button></div>}
+      {sent && <div className="cinema-fields"><p>{label('Enter the code emailed to','इस ईमेल पर भेजा गया कोड दर्ज करें')} {email}</p><label>{label('Verification code','सत्यापन कोड')}<input name="code" autoFocus required inputMode="numeric" pattern="[0-9]{6}" autoComplete="one-time-code"/></label><button type="button" onClick={()=>{setSent(false);setError('');}}>{label('Change email or resend','ईमेल बदलें या फिर भेजें')}</button></div>}
       {error && <p role="alert" className="cd-account-error">{t('account.errors.'+error,{defaultValue:t('account.errors.offline')})}</p>}
       <button className="cd-button primary" disabled={busy || status==='loading'}>{busy && <Sprout turning/>}{verify && !sent ? label('Send verification code','सत्यापन कोड भेजें') : sent ? label('Verify and continue','सत्यापित करें और आगे बढ़ें') : label('Continue','आगे बढ़ें')}</button>
-    </form>{!verify && <Link to="/reset-password">{label('Forgot password? (phone accounts)','पासवर्ड भूल गए? (फ़ोन खाते)')}</Link>}
+    </form>{!verify && <Link to="/reset-password">{label('Forgot password?','पासवर्ड भूल गए?')}</Link>}
   </section></main>;
 }
 function Notebook({ user }: { user: User }) {

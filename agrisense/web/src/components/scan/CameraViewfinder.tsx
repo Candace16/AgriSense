@@ -3,18 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { Capacitor } from '@capacitor/core';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { CameraShutterIcon, RotateCcwIcon } from '../common/Icons';
-import { SAMPLE_SPECIMENS, type SampleLeafSpecimen } from '../../mocks/sampleLeaves';
 
 interface CameraViewfinderProps {
-  onCaptureImage: (imageDataUrl: string, specimenId?: string) => void;
-  selectedCropId: string;
-  demo: boolean;
+  onCaptureImage: (imageDataUrl: string) => void;
 }
 
 export const CameraViewfinder: React.FC<CameraViewfinderProps> = ({
   onCaptureImage,
-  selectedCropId,
-  demo,
 }) => {
   const { t, i18n } = useTranslation();
   const isHi = i18n.language === 'hi';
@@ -188,14 +183,9 @@ export const CameraViewfinder: React.FC<CameraViewfinderProps> = ({
     }
   };
 
-  const handleSelectSample = (specimen: SampleLeafSpecimen) => {
-    stopCamera();
-    onCaptureImage(specimen.svgDataUri, specimen.id);
-  };
-
   return (
     <div className="w-full flex flex-col items-center">
-      {!demo && (isCameraActive ? (
+      {isCameraActive ? (
         <div className="cd-camera w-full">
           <video ref={videoRef} autoPlay playsInline muted />
           <div className="cd-actions">
@@ -218,48 +208,8 @@ export const CameraViewfinder: React.FC<CameraViewfinderProps> = ({
           <input hidden ref={captureInputRef} type="file" accept="image/*" capture="environment" onChange={event => { uploadFile(event.target.files?.[0]); event.target.value = ''; }} />
           <input hidden ref={fileInputRef} type="file" accept="image/*" onChange={event => { uploadFile(event.target.files?.[0]); event.target.value = ''; }} />
         </div>
-      ))}
-      {!demo && cameraError && <p role="alert" className="mt-3 text-sm">{cameraError}</p>}
-      {demo && (
-        <div className="mt-6 w-full max-w-md border-t border-clay/20 pt-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="font-serif text-xs font-bold text-soil/80 dark:text-paper/80 uppercase tracking-wider">
-              {t('scan.testSpecimens', 'Instant Field Specimens (Offline Vectors):')}
-            </span>
-
-          </div>
-  
-          <div className="flex flex-wrap gap-2">
-            {SAMPLE_SPECIMENS.map((specimen) => {
-              const isMatchCrop = specimen.cropEn.toLowerCase() === selectedCropId.toLowerCase();
-              return (
-                <button
-                  key={specimen.id}
-                  type="button"
-                  onClick={() => handleSelectSample(specimen)}
-                  className={`text-xs px-2.5 py-1.5 rounded border transition-all text-left flex items-center gap-2 cursor-pointer ${
-                    isMatchCrop
-                      ? 'border-moss bg-moss/10 text-forest dark:text-moss font-medium'
-                      : 'border-clay/30 bg-paper dark:bg-soil/20 text-soil/80 dark:text-paper/80 hover:border-clay/60'
-                  }`}
-                >
-                  <div className="w-5 h-5 rounded overflow-hidden flex-shrink-0 border border-clay/40">
-                    <img src={specimen.svgDataUri} alt="" className="w-full h-full object-cover" />
-                  </div>
-                  <div>
-                    <span className="font-serif text-[11px] block leading-tight">
-                      {isHi ? specimen.cropHi : specimen.cropEn}: {isHi ? specimen.diseaseHi.split('(')[0] : specimen.diseaseEn.split('(')[0]}
-                    </span>
-                    <span className="text-[9px] font-mono text-clay uppercase">
-                      [{specimen.state}]
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
       )}
+      {cameraError && <p role="alert" className="mt-3 text-sm">{cameraError}</p>}
     </div>
   );
 };

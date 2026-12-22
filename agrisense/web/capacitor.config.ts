@@ -4,10 +4,11 @@ const isDev = process.env.CAP_DEV === 'true';
 
 const config: CapacitorConfig = {
   appId: 'com.agrisense.app',
-  appName: 'AgriSense',
+  appName: 'CropDet',
   webDir: 'dist',
   server: {
     cleartext: isDev,
+    ...(isDev ? { url: 'http://localhost:4184' } : {}),
   },
   ...(isDev
     ? {

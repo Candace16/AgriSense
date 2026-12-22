@@ -54,6 +54,15 @@ class NotebookEntry(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
 
+class RecordedScan(Base):
+    __tablename__ = "recorded_scans"
+    user_id = Column(String(36), ForeignKey("accounts.id"), primary_key=True)
+    key = Column(String(36), primary_key=True)
+    result = Column(Text, nullable=False)
+    lat = Column(Float, nullable=True)
+    lon = Column(Float, nullable=True)
+
+
 class Detection(Base):
     __tablename__ = "detections"
 
@@ -154,3 +163,13 @@ class ModelMetrics(Base):
     p50_latency_ms = Column(Float, nullable=False)
     p95_latency_ms = Column(Float, nullable=False)
     p99_latency_ms = Column(Float, nullable=False)
+
+
+class EmailCode(Base):
+    __tablename__ = "email_codes"
+    email = Column(String(254), primary_key=True)
+    purpose = Column(String(16), primary_key=True)
+    salt = Column(String(32), nullable=False)
+    digest = Column(String(64), nullable=False)
+    issued = Column(Integer, nullable=False, index=True)
+    attempts = Column(Integer, nullable=False, default=0)

@@ -23,6 +23,11 @@ class KnowledgeService:
 
     def reload(self) -> None:
         """Loads knowledge JSON from disk."""
+        symptoms_path = os.path.join(os.path.dirname(self.knowledge_path), "symptoms.json")
+        self._symptoms = {}
+        if os.path.isfile(symptoms_path):
+            with open(symptoms_path, encoding="utf-8") as stream:
+                self._symptoms = json.load(stream)
         if os.path.exists(self.knowledge_path):
             with open(self.knowledge_path, "r", encoding="utf-8") as f:
                 self._db = json.load(f)
@@ -91,6 +96,10 @@ class KnowledgeService:
     def get_all_classes(self) -> list:
         """Returns list of all registered class IDs in the knowledge database."""
         return list(self._db.keys())
+
+    def typical_symptoms(self, class_id: str, lang: str) -> Optional[str]:
+        entry = self._symptoms.get(class_id) or self._db.get(class_id, {})
+        return entry.get("symptoms_hi" if lang == "hi" else "symptoms_en") or entry.get("symptoms_en")
 
 
 # Singleton instance

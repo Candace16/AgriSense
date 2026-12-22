@@ -132,3 +132,11 @@
 .cinema-card nav a,.cinema-card .cd-button {border-radius:30px;}
 .dark .cinema-card {background:#1c3024ed;color:var(--cd-text);}
 .dark .cinema-card header .cd-brand,.dark .cinema-card>p {color:var(--cd-text);}
+
+.cd-record-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:24px 0}
+.cd-record-stats>div,.cd-record-list>li,.cd-record-list>div,.cd-guide-steps>li {background:var(--cd-surface);border:1px solid var(--cd-line);border-radius:14px;padding:16px 18px}
+.cd-record-stats dd {font:600 2rem var(--font-serif);margin-top:6px}
+.cd-record-list,.cd-guide-steps {display:grid;gap:12px;margin:20px 0}
+.cd-record-list time,.cd-record-list span {display:block;font-size:.85rem;color:var(--cd-muted);margin-top:5px}
+.cd-guide-steps {list-style:decimal inside}.cd-guide-steps p {margin-top:5px}
+.cd-record-map {height:clamp(300px,55vh,560px);margin-top:18px;border-radius:16px}

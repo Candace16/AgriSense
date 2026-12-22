@@ -24,6 +24,7 @@ export interface TreatmentOption {
 }
 
 export interface LeafPrediction {
+  typical_symptoms?: string | null;
   prediction_id: string;
   status: typeof inferenceStatuses[number];
   top_prediction: PredictionClass | null;
@@ -84,6 +85,7 @@ function isLeafPrediction(value: unknown): value is LeafPrediction {
     && (value.status !== 'success' || isPredictionClass(top))
     && isProbability(value.confidence_threshold_applied)
     && typeof value.guidance_message === 'string'
+    && (value.typical_symptoms == null || typeof value.typical_symptoms === 'string')
     && (treatment === null || (isRecord(treatment)
       && isTreatmentOption(treatment.organic) && isTreatmentOption(treatment.chemical)))
     && typeof value.latency_ms === 'number' && Number.isFinite(value.latency_ms) && value.latency_ms >= 0
@@ -106,6 +108,7 @@ export async function requestLeafPrediction(
   lang = 'en',
   fetcher: typeof fetch = fetch,
   timeoutMs = 15000,
+  record?: { owner: string; key: string; location?: {lat: number; lon: number} },
 ): Promise<LeafPrediction> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
@@ -135,10 +138,18 @@ export async function requestLeafPrediction(
     const cropHint = crop?.trim();
     if (cropHint && cropHint !== 'all') form.append('crop', cropHint);
     form.append('lang', lang);
+    if (record) {
+      form.append('key', record.key);
+      if (record.location) {
+        form.append('lat', String(record.location.lat));
+        form.append('lon', String(record.location.lon));
+      }
+    }
 
     const response = await fetcher(endpoint, {
       method: 'POST',
       body: form,
+      ...(record && {credentials: 'include' as const, headers: {'X-CropDet-Request': '1', 'X-CropDet-Account': record.owner}}),
       signal: controller.signal,
     });
 

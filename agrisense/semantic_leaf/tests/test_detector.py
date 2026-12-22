@@ -34,6 +34,8 @@ def fixture_detector(output):
     ("leaf", 0.9, "leaf"), ("building", 0.1, "non_leaf"), ("leaf", 0.5, "uncertain"),
     ("leaf", 0.75, "leaf"), ("building", 0.25, "non_leaf"),
     ("leaf", 0.74999, "uncertain"), ("building", 0.25001, "uncertain"),
+    ("building", 0.0, "non_leaf"), ("leaf", 1.0, "leaf"),
+    ("building", 0.24999, "non_leaf"), ("leaf", 0.75001, "leaf"),
 ])
 def test_score_contract(subject, score, decision):
     detector = fixture_detector([[score]])
@@ -86,10 +88,11 @@ def test_unavailable_and_crashed():
     assert (result.decision, result.reason, result.confidence) == ("uncertain", "detector_execution_failed", None)
 
 
-def manifest(tmp_path, weights_hash):
+def manifest(tmp_path, weights_hash, **changes):
     spec = dict(architecture=screen.ARCHITECTURE, preprocessing=screen.PREPROCESSING,
                 model_version="test-only", reject_at=.25, accept_at=.75,
                 weights_sha256=weights_hash, calibration_manifest_sha256="0"*64)
+    spec.update(changes)
     data = json.dumps(spec).encode()
     (tmp_path / "detector.json").write_bytes(data)
     return sha256(data).hexdigest()
@@ -111,6 +114,20 @@ def test_missing_and_corrupt_bundle(tmp_path, monkeypatch):
     model.load_weights.side_effect = ValueError("fixture load failure")
     monkeypatch.setattr(screen, "build_model", lambda: model)
     with pytest.raises(ValueError, match="load failure"):
+        screen.Detector.load(tmp_path, pin)
+
+
+@pytest.mark.parametrize("reject,accept", [
+    (.5, .75), (.25, .5), (.75, .25), (-.1, .75), (.25, 1.1), (False, .75),
+])
+def test_invalid_thresholds(reject, accept):
+    with pytest.raises(ValueError, match="configuration"):
+        screen.Detector(Mock(), "test", reject, accept)
+
+
+def test_numeric_calibration_digest_is_invalid(tmp_path):
+    pin = manifest(tmp_path, "0"*64, calibration_manifest_sha256=int("1"*64))
+    with pytest.raises(ValueError, match="manifest"):
         screen.Detector.load(tmp_path, pin)
 
 

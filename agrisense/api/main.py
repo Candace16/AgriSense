@@ -7,6 +7,7 @@ disease heatmaps, federated edge node status, model health diagnostics, and real
 
 from contextlib import asynccontextmanager
 import os
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -14,12 +15,14 @@ from fastapi.responses import JSONResponse
 try:
     from dotenv import load_dotenv
 
-    load_dotenv()
+    project_dir = Path(__file__).resolve().parents[2]
+    load_dotenv(project_dir / ".env")
+    load_dotenv(project_dir / "agrisense" / ".env")
 except ImportError:
     pass
 
 from agrisense.api.db.session import check_db_health, init_db
-from agrisense.api.routers import accounts, alerts, health, nodes, predict, stream
+from agrisense.api.routers import accounts, alerts, health, nodes, predict, regional, stream
 from agrisense.api.services.cache import cache_service
 from agrisense.api.services.inference import inference_engine
 from agrisense.api.services.knowledge import knowledge_service
@@ -85,6 +88,7 @@ app.include_router(accounts.router)
 app.include_router(predict.router)
 app.include_router(nodes.router)
 app.include_router(alerts.router)
+app.include_router(regional.router)
 app.include_router(health.router)
 app.include_router(stream.router)
 

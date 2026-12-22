@@ -15,12 +15,14 @@ ARCHITECTURE = "mobilenetv2-035-gap-sigmoid-v1"
 PREPROCESSING = "pillow-rgb-bilinear-160-minus1-plus1-v1"
 
 
-def build_model():
-    """Build the independent graph without downloading or importing any weights."""
+def build_model(encoder_weights=None):
+    """Build the independent graph, optionally loading a local training encoder."""
     from tensorflow import keras
 
+    if encoder_weights is not None and not Path(encoder_weights).is_file():
+        raise ValueError("Expected an existing local encoder weights file")
     encoder = keras.applications.MobileNetV2(input_shape=(160, 160, 3), alpha=0.35,
-                                             weights=None, include_top=False, pooling="avg")
+                                             weights=encoder_weights, include_top=False, pooling="avg")
     encoder.trainable = False
     score = keras.layers.Dense(1, activation="sigmoid", name="leaf_score")(encoder.output)
     return keras.Model(encoder.input, score, name="semantic_leaf_v1")
@@ -66,7 +68,8 @@ class Detector:
                   "reject_at", "accept_at", "calibration_manifest_sha256"}
         if (not isinstance(spec, dict) or spec.keys() != fields or spec["architecture"] != ARCHITECTURE
                 or spec["preprocessing"] != PREPROCESSING
-                or not re.fullmatch("[0-9a-f]{64}", str(spec["calibration_manifest_sha256"]))):
+                or not isinstance(spec["calibration_manifest_sha256"], str)
+                or not re.fullmatch("[0-9a-f]{64}", spec["calibration_manifest_sha256"])):
             raise ValueError("Invalid detector manifest")
         with weights.open("rb") as stream:
             if file_digest(stream, "sha256").hexdigest() != spec["weights_sha256"]:
@@ -76,35 +79,42 @@ class Detector:
         model.load_weights(weights)
         return candidate
 
-    def assess(self, data: bytes) -> Result:
+    @staticmethod
+    def preprocess(data: bytes):
         checks = []
 
-        def result(decision, reason, score=None):
-            confidence = None if score is None else max(score, 1 - score)
-            return Result(decision, confidence, score, self.version, reason, tuple(checks))
-
         if not data or len(data) > 10 * 1024 * 1024:
-            return result("invalid_image", "byte_size")
+            return None, "byte_size", tuple(checks)
         checks.append("byte_size")
         try:
             with Image.open(BytesIO(data)) as image:
                 if image.format not in {"JPEG", "MPO", "PNG", "WEBP"}:
-                    return result("invalid_image", "format")
+                    return None, "format", tuple(checks)
                 checks.append("format")
                 if min(image.size) < 8 or image.width * image.height > 16_000_000:
-                    return result("invalid_image", "dimensions")
+                    return None, "dimensions", tuple(checks)
                 checks.append("dimensions")
                 rgb = image.convert("RGB").resize((160, 160), Image.Resampling.BILINEAR)
                 pixels = np.asarray(rgb, dtype=np.float32)
         except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
-            return result("invalid_image", "decode")
+            return None, "decode", tuple(checks)
         checks.append("decode")
         if np.all(pixels == pixels[0, 0]):
-            return result("invalid_image", "uniform")
+            return None, "uniform", tuple(checks)
         checks.append("spatial_variation")
+        return (pixels[None, ...] / np.float32(127.5)) - np.float32(1), None, tuple(checks)
+
+    def assess(self, data: bytes) -> Result:
+        batch, error, checks = self.preprocess(data)
+
+        def result(decision, reason, score=None):
+            confidence = None if score is None else max(score, 1 - score)
+            return Result(decision, confidence, score, self.version, reason, checks)
+
+        if error:
+            return result("invalid_image", error)
         if self.model is None:
             return result("uncertain", "detector_unavailable")
-        batch = (pixels[None, ...] / np.float32(127.5)) - np.float32(1)
         try:
             output = np.asarray(self.model(batch, training=False))
             if output.shape != (1, 1) or output.dtype.kind != "f":

@@ -87,6 +87,10 @@ export function DiagnosisResult({ demo, imageSrc, prediction, onReset, onSaveCor
           <div><h2 className="font-serif text-3xl break-words">{title}</h2>{successful && <p>{top.crop}</p>}</div>
           {successful && <p className="cd-confidence">{t('scan.confidence')} <strong>{confidenceFormat.format(top.confidence)}</strong></p>}
         </div>
+        {successful && prediction.typical_symptoms && <section className="mt-4 rounded-xl border border-clay/30 p-4">
+          <h3 className="font-bold">{t('scan.typicalSymptoms')}</h3>
+          <p className="mt-2">{prediction.typical_symptoms}</p>
+        </section>}
         {guidance && <div className="mt-4 rounded-xl border border-clay/30 p-4"><h3 className="font-bold">{t('scan.whatNext')}</h3><p className="mt-2">{guidance}</p></div>}
         {!demo && (
           <p className="mt-3 text-xs">{t('scan.backendLatency', { ms: prediction.latency_ms })}</p>

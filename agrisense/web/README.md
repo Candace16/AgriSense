@@ -41,10 +41,6 @@ If you are developing a production application, we recommend enabling type-aware
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
 
-Phone registration uses Twilio Verify. Configure these server-side environment variables before starting FastAPI:
+## Email verification
 
-- `TWILIO_ACCOUNT_SID`
-- `TWILIO_AUTH_TOKEN`
-- `TWILIO_VERIFY_SERVICE_SID` for an SMS-enabled Verify service
-
-Enter phone numbers in international format (for example, with +91 for India). New accounts require a successful provider verification check. Existing email accounts can still log in. Phone password resets also require a fresh verification code. Keep provider credentials out of the frontend.
+Set SMTP_HOST, SMTP_PORT, SMTP_FROM, SMTP_USERNAME and SMTP_PASSWORD in the repository-root .env and restart FastAPI. Use port 587 for STARTTLS or 465 for implicit TLS. Registration and password reset require a six-digit email code valid for ten minutes. Existing phone accounts retain password login.
